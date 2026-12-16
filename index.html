@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>스튜디오 오르</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE8;
+      --ink: #2C2825;
+      --ink-muted: #78716A;
+      --line: #E6DFD5;
+      --sage: #5F7161;
+      --sage-soft: #EBF0EB;
+      --gold: #B9803B;
+      --gold-soft: #F7EFE2;
+      --rose: #9E5872;
+      --rose-soft: #F4E9ED;
+      --danger: #B84A39;
+      --danger-soft: #FAEBE8;
+      --done: #6B7280;
+      --done-soft: #EFEFEF;
+      --shadow: 0 2px 10px rgba(44, 40, 37, 0.05);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181614;
+        --surface: #23201D;
+        --surface-soft: #2D2925;
+        --ink: #F2ECE4;
+        --ink-muted: #A49B91;
+        --line: #36312C;
+        --sage: #8FA891;
+        --sage-soft: #263127;
+        --gold: #DDA562;
+        --gold-soft: #33291E;
+        --rose: #DF9AB4;
+        --rose-soft: #36222B;
+        --danger: #E07A6B;
+        --danger-soft: #382320;
+        --done: #9CA3AF;
+        --done-soft: #2D2D30;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: "Hahmlet", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .header-status {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .db-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .db-pill.readonly {
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+    }
+
+    .db-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Summary strip */
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Tabs + Action bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      border: 0;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Filter chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    /* Wide layout support */
+    @media (min-width: 760px) {
+      .wide-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 759px) {
+      .cards-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* Date group */
+    .date-group {
+      margin-bottom: 18px;
+    }
+
+    .date-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-family: "JetBrains Mono", "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .today-tag {
+      font-family: "Pretendard", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.is-done {
+      opacity: 0.72;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .time-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .pill.type-백일 { background: var(--sage-soft); color: var(--sage); }
+    .pill.type-돌 { background: var(--gold-soft); color: var(--gold); }
+    .pill.type-감성컨셉 { background: var(--rose-soft); color: var(--rose); }
+    .pill.status-예약확정 { background: var(--sage-soft); color: var(--sage); }
+    .pill.status-일정조율 { background: var(--gold-soft); color: var(--gold); }
+    .pill.status-촬영완료 { background: var(--done-soft); color: var(--done); }
+    .pill.status-취소 { background: var(--danger-soft); color: var(--danger); }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .card-body-text {
+      font-size: 14px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 2px 0;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 11px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ghost.danger {
+      color: var(--danger);
+      border-color: var(--danger-soft);
+      background: var(--danger-soft);
+    }
+
+    /* Notice card */
+    .notice-card.pinned {
+      border-color: var(--gold);
+    }
+
+    .pin-mark {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    /* Empty & toast */
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      z-index: 60;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: "Hahmlet", serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .check-row input {
+      width: auto;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="brand-eyebrow">Baby 100 · Dol Photography</div>
+        <h1 class="brand-title">스튜디오 오르</h1>
+        <p class="brand-sub">백일 · 돌 촬영 예약 및 스튜디오 운영 공지 보드</p>
+      </div>
+      <div class="header-status">
+        <span id="dbBadge" class="db-pill"><span class="db-dot"></span><span id="dbBadgeText">DB 연결됨</span></span>
+      </div>
+    </header>
+
+    <section class="summary-row" aria-label="현황 요약">
+      <div class="stat-box">
+        <div class="stat-label">오늘 예약</div>
+        <div class="stat-value" id="statToday">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">확정 대기/진행</div>
+        <div class="stat-value" id="statActive">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">공지사항</div>
+        <div class="stat-value" id="statNotices">0</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabSchedule" role="tab" aria-selected="true">예약일정</button>
+        <button type="button" class="tab-btn" id="tabNotices" role="tab" aria-selected="false">공지사항</button>
+      </div>
+      <button type="button" class="btn-primary" id="btnAdd">+ 새 예약 등록</button>
+    </div>
+
+    <main id="panelSchedule">
+      <div class="filter-row" id="scheduleFilters">
+        <button type="button" class="chip active" data-filter="upcoming">예정 · 진행중</button>
+        <button type="button" class="chip" data-filter="all">전체 보기</button>
+        <button type="button" class="chip" data-filter="done">촬영완료 · 취소</button>
+      </div>
+      <div id="scheduleList"></div>
+    </main>
+
+    <main id="panelNotices" class="hidden">
+      <div id="noticeList" class="cards-grid"></div>
+    </main>
+  </div>
+
+  <!-- Reservation Modal -->
+  <div class="modal-backdrop" id="resModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+      <div class="modal-head">
+        <h2 class="modal-title" id="resModalTitle">새 예약 등록</h2>
+        <button type="button" class="btn-ghost" id="resModalClose">닫기</button>
+      </div>
+      <form id="resForm">
+        <input type="hidden" id="resId" />
+        <div class="field-row">
+          <div class="field">
+            <label for="resDate">촬영 날짜 *</label>
+            <input type="date" id="resDate" required />
+          </div>
+          <div class="field">
+            <label for="resTime">촬영 시간 *</label>
+            <input type="time" id="resTime" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="resBaby">아기 이름 *</label>
+            <input type="text" id="resBaby" placeholder="예: 서준이" required />
+          </div>
+          <div class="field">
+            <label for="resType">촬영 구분</label>
+            <select id="resType">
+              <option value="백일">백일</option>
+              <option value="돌">돌</option>
+              <option value="감성컨셉">감성컨셉</option>
+              <option value="성장/가족">성장/가족</option>
+              <option value="상담">상담</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="resParent">보호자</label>
+            <input type="text" id="resParent" placeholder="예: 김민지 님" />
+          </div>
+          <div class="field">
+            <label for="resStatus">상태</label>
+            <select id="resStatus">
+              <option value="예약확정">예약확정</option>
+              <option value="일정조율">일정조율</option>
+              <option value="촬영완료">촬영완료</option>
+              <option value="취소">취소</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="resPhone">연락처 (선택)</label>
+          <input type="tel" id="resPhone" placeholder="010-0000-0000" />
+        </div>
+        <div class="field">
+          <label for="resConcept">컨셉 · 요청사항</label>
+          <textarea id="resConcept" rows="2" placeholder="예: 자연광 우드 + 전통 한복 1벌"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" id="resCancelBtn">취소</button>
+          <button type="submit" class="btn-primary" id="resSaveBtn">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notice Modal -->
+  <div class="modal-backdrop" id="noticeModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
+      <div class="modal-head">
+        <h2 class="modal-title" id="noticeModalTitle">새 공지 작성</h2>
+        <button type="button" class="btn-ghost" id="noticeModalClose">닫기</button>
+      </div>
+      <form id="noticeForm">
+        <input type="hidden" id="noticeId" />
+        <div class="field">
+          <label for="noticeCategory">분류</label>
+          <select id="noticeCategory">
+            <option value="운영안내">운영안내</option>
+            <option value="의상/소품">의상/소품</option>
+            <option value="AI/스태프">AI/스태프</option>
+            <option value="휴무/일정">휴무/일정</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="noticeTitleInput">제목 *</label>
+          <input type="text" id="noticeTitleInput" placeholder="예: 12월 크리스마스 소품 세팅 안내" required />
+        </div>
+        <div class="field">
+          <label for="noticeBodyInput">내용 *</label>
+          <textarea id="noticeBodyInput" rows="4" placeholder="스튜디오 스태프와 AI 비서가 함께 볼 공지 내용을 입력하세요." required></textarea>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="noticePinned" />
+          <span>상단에 고정하기</span>
+        </label>
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" id="noticeCancelBtn">취소</button>
+          <button type="submit" class="btn-primary" id="noticeSaveBtn">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STATIC_KEY = "studioOrStaticData_v1";
+      const STATIC_AUTHOR = "숀파파";
+
+      // GitHub Pages 같은 정적 호스팅에서는 api/state가 없으므로,
+      // 이 초기 샘플 데이터로 시작해 브라우저 localStorage에 저장한다.
+      const DEFAULT_STATIC_DATA = {
+        studio: "스튜디오 오르",
+        reservations: [
+          { id: 1, shoot_date: "2026-12-16", shoot_time: "10:30", baby_name: "서준이 (예시)", parent_name: "김민지 님", phone: "", shoot_type: "백일", concept: "자연광 우드 + 흰 니트", status: "예약확정", author: "숀파파", updated_at: "2026-12-16 09:58" },
+          { id: 2, shoot_date: "2026-12-16", shoot_time: "14:00", baby_name: "하윤이 (예시)", parent_name: "이수현 님", phone: "", shoot_type: "돌", concept: "전통 한복 + 가족컷 포함", status: "예약확정", author: "숀파파", updated_at: "2026-12-16 09:58" },
+          { id: 3, shoot_date: "2026-12-18", shoot_time: "11:00", baby_name: "도윤이 (예시)", parent_name: "박지훈 님", phone: "", shoot_type: "백일", concept: "생화 테이블 컨셉", status: "일정조율", author: "숀파파", updated_at: "2026-12-16 09:58" },
+          { id: 4, shoot_date: "2026-12-19", shoot_time: "15:30", baby_name: "지우 (예시)", parent_name: "최유진 님", phone: "", shoot_type: "감성컨셉", concept: "베이지 톤 미니멀 + 자연광", status: "예약확정", author: "숀파파", updated_at: "2026-12-16 09:58" },
+        ],
+        notices: [
+          {
+            id: 1,
+            title: "스튜디오 오르 촬영 준비 안내",
+            category: "운영안내",
+            body: "• 예약 시간 10분 전 도착을 권장합니다.\n• 아기 낮잠·수유 시간을 맞춰 오시면 컨디션이 좋아요.\n• 의상/소품은 스튜디오 기본 구비 외 개인 소장품 지참 가능합니다.",
+            pinned: 1,
+            author: "숀파파",
+            created_at: "2026-12-16 09:58",
+            updated_at: "2026-12-16 09:58",
+          },
+          {
+            id: 2,
+            title: "공유 및 다른 피클(AI) 연결 안내",
+            category: "AI/스태프",
+            body: "상단 ⋯ 메뉴 → 공유에서 다른 피클이나 스태프를 초대하면, 모두 같은 예약일정과 공지사항 DB를 실시간으로 함께 보고 수정할 수 있어요.",
+            pinned: 0,
+            author: "숀파파",
+            created_at: "2026-12-16 09:58",
+            updated_at: "2026-12-16 09:58",
+          },
+        ],
+      };
+
+      const state = {
+        data: window.initialData || { studio: "스튜디오 오르", reservations: [], notices: [] },
+        tab: sessionStorage.getItem("studioOrTab") || "schedule",
+        filter: sessionStorage.getItem("studioOrFilter") || "upcoming",
+        mode: "unknown", // "server" | "static" | "readonly"
+        readonly: false,
+        confirmDeleteResId: null,
+        confirmDeleteNoticeId: null,
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function cloneData(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function nowKstStr() {
+        const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        return kst.toISOString().slice(0, 16).replace("T", " ");
+      }
+
+      function saveStaticData(data) {
+        try {
+          localStorage.setItem(STATIC_KEY, JSON.stringify(data));
+        } catch (e) { /* 저장소를 쓸 수 없으면 메모리 상태만 유지 */ }
+      }
+
+      function loadStaticData() {
+        try {
+          const raw = localStorage.getItem(STATIC_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.reservations) && Array.isArray(parsed.notices)) {
+              return parsed;
+            }
+          }
+        } catch (e) { /* 손상된 저장값은 초기 데이터로 대체 */ }
+        const seeded = cloneData(DEFAULT_STATIC_DATA);
+        saveStaticData(seeded);
+        return seeded;
+      }
+
+      function commitStaticData(data) {
+        data.reservations.sort((a, b) =>
+          String(a.shoot_date || "").localeCompare(String(b.shoot_date || "")) ||
+          String(a.shoot_time || "").localeCompare(String(b.shoot_time || "")) ||
+          (Number(a.id) || 0) - (Number(b.id) || 0)
+        );
+        data.notices.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (Number(b.id) || 0) - (Number(a.id) || 0));
+        saveStaticData(data);
+        return data;
+      }
+
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => { t.style.display = "none"; }, 2400);
+      }
+
+      function applyModeUI() {
+        const badge = el("dbBadge");
+        const badgeText = el("dbBadgeText");
+        if (state.mode === "readonly") {
+          state.readonly = true;
+          badge.classList.add("readonly");
+          badgeText.textContent = "보기 전용";
+          el("btnAdd").disabled = true;
+        } else if (state.mode === "static") {
+          state.readonly = false;
+          badge.classList.add("readonly");
+          badgeText.textContent = "로컬 저장 (DB 연동 전)";
+          el("btnAdd").disabled = false;
+        } else {
+          state.readonly = false;
+          badge.classList.remove("readonly");
+          badgeText.textContent = "공유 DB 연결됨";
+          el("btnAdd").disabled = false;
+        }
+      }
+
+      async function api(path, options) {
+        const res = await fetch(path, {
+          headers: { "Content-Type": "application/json" },
+          ...options,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(json.error || "요청을 처리하지 못했어요.");
+        }
+        return json;
+      }
+
+      async function syncFromServer(silent) {
+        if (state.mode === "static") {
+          state.data = loadStaticData();
+          applyModeUI();
+          render();
+          return;
+        }
+        try {
+          const fresh = await api("api/state", { method: "GET" });
+          state.data = fresh;
+          state.mode = "server";
+          applyModeUI();
+          render();
+        } catch (e) {
+          if (state.mode === "unknown") {
+            // 정적 호스팅: 백엔드 API가 없으면 localStorage 모드로 전환
+            state.mode = "static";
+            state.data = loadStaticData();
+            applyModeUI();
+            render();
+            return;
+          }
+          state.mode = "readonly";
+          applyModeUI();
+          render();
+          if (!silent) showToast("보기 전용 화면에서는 수정할 수 없어요.");
+        }
+      }
+
+      function setTab(tab) {
+        state.tab = tab;
+        sessionStorage.setItem("studioOrTab", tab);
+        const isSchedule = tab === "schedule";
+        el("tabSchedule").classList.toggle("active", isSchedule);
+        el("tabSchedule").setAttribute("aria-selected", String(isSchedule));
+        el("tabNotices").classList.toggle("active", !isSchedule);
+        el("tabNotices").setAttribute("aria-selected", String(!isSchedule));
+        el("panelSchedule").classList.toggle("hidden", !isSchedule);
+        el("panelNotices").classList.toggle("hidden", isSchedule);
+        el("btnAdd").textContent = isSchedule ? "+ 새 예약 등록" : "+ 새 공지 작성";
+      }
+
+      function renderSummary() {
+        const resList = state.data.reservations || [];
+        const notices = state.data.notices || [];
+        const today = todayStr();
+        const todayCount = resList.filter((r) => r.shoot_date === today && r.status !== "취소").length;
+        const activeCount = resList.filter((r) => r.status === "예약확정" || r.status === "일정조율").length;
+        el("statToday").textContent = String(todayCount);
+        el("statActive").textContent = String(activeCount);
+        el("statNotices").textContent = String(notices.length);
+      }
+
+      function makeEl(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function renderSchedule() {
+        const container = el("scheduleList");
+        container.textContent = "";
+
+        const list = (state.data.reservations || []).filter((r) => {
+          const isClosed = r.status === "촬영완료" || r.status === "취소";
+          if (state.filter === "upcoming") return !isClosed;
+          if (state.filter === "done") return isClosed;
+          return true;
+        });
+
+        if (list.length === 0) {
+          container.appendChild(makeEl("div", "empty", "해당하는 예약 일정이 없어요."));
+          return;
+        }
+
+        const groups = new Map();
+        for (const item of list) {
+          const d = item.shoot_date || "날짜 미정";
+          if (!groups.has(d)) groups.set(d, []);
+          groups.get(d).push(item);
+        }
+
+        const today = todayStr();
+        for (const [dateStr, items] of groups.entries()) {
+          const groupDiv = makeEl("section", "date-group");
+          const heading = makeEl("h3", "date-heading");
+          heading.appendChild(document.createTextNode(dateStr));
+          if (dateStr === today) {
+            heading.appendChild(makeEl("span", "today-tag", "오늘"));
+          }
+          groupDiv.appendChild(heading);
+
+          const grid = makeEl("div", "cards-grid");
+          for (const item of items) {
+            const card = makeEl("article", "card" + (item.status === "촬영완료" || item.status === "취소" ? " is-done" : ""));
+
+            const top = makeEl("div", "card-top");
+            top.appendChild(makeEl("span", "time-badge", item.shoot_time));
+            const badges = makeEl("div", "badges");
+            badges.appendChild(makeEl("span", `pill type-${item.shoot_type}`, item.shoot_type));
+            badges.appendChild(makeEl("span", `pill status-${item.status}`, item.status));
+            top.appendChild(badges);
+            card.appendChild(top);
+
+            const titleText = item.parent_name ? `${item.baby_name} · ${item.parent_name}` : item.baby_name;
+            card.appendChild(makeEl("h4", "card-title", titleText));
+
+            if (item.concept) {
+              card.appendChild(makeEl("p", "card-sub", item.concept));
+            }
+            if (item.phone) {
+              card.appendChild(makeEl("p", "card-sub", `연락처: ${item.phone}`));
+            }
+
+            const meta = makeEl("div", "card-meta");
+            meta.appendChild(makeEl("span", "", `${item.author || "작성자"} · ${item.updated_at || ""}`));
+
+            if (!state.readonly) {
+              const actions = makeEl("div", "card-actions");
+              if (state.confirmDeleteResId === item.id) {
+                const yesBtn = makeEl("button", "btn-ghost danger", "삭제 확인");
+                yesBtn.type = "button";
+                yesBtn.addEventListener("click", () => deleteReservation(item.id));
+                const noBtn = makeEl("button", "btn-ghost", "취소");
+                noBtn.type = "button";
+                noBtn.addEventListener("click", () => { state.confirmDeleteResId = null; renderSchedule(); });
+                actions.append(yesBtn, noBtn);
+              } else {
+                const nextStatus = item.status === "촬영완료" ? "예약확정" : "촬영완료";
+                const doneBtn = makeEl("button", "btn-ghost", item.status === "촬영완료" ? "재확정" : "완료처리");
+                doneBtn.type = "button";
+                doneBtn.addEventListener("click", () => toggleReservationStatus(item.id, nextStatus));
+
+                const editBtn = makeEl("button", "btn-ghost", "수정");
+                editBtn.type = "button";
+                editBtn.addEventListener("click", () => openResModal(item));
+
+                const delBtn = makeEl("button", "btn-ghost", "삭제");
+                delBtn.type = "button";
+                delBtn.addEventListener("click", () => { state.confirmDeleteResId = item.id; renderSchedule(); });
+
+                actions.append(doneBtn, editBtn, delBtn);
+              }
+              meta.appendChild(actions);
+            }
+
+            card.appendChild(meta);
+            grid.appendChild(card);
+          }
+          groupDiv.appendChild(grid);
+          container.appendChild(groupDiv);
+        }
+      }
+
+      function renderNotices() {
+        const container = el("noticeList");
+        container.textContent = "";
+        const list = state.data.notices || [];
+
+        if (list.length === 0) {
+          container.appendChild(makeEl("div", "empty", "등록된 공지사항이 없어요."));
+          return;
+        }
+
+        for (const item of list) {
+          const card = makeEl("article", "card notice-card" + (item.pinned ? " pinned" : ""));
+          const top = makeEl("div", "card-top");
+          const badges = makeEl("div", "badges");
+          if (item.pinned) badges.appendChild(makeEl("span", "pin-mark", "고정 공지"));
+          badges.appendChild(makeEl("span", "pill", item.category || "운영안내"));
+          top.appendChild(badges);
+          card.appendChild(top);
+
+          card.appendChild(makeEl("h4", "card-title", item.title));
+          card.appendChild(makeEl("div", "card-body-text", item.body));
+
+          const meta = makeEl("div", "card-meta");
+          meta.appendChild(makeEl("span", "", `${item.author || "작성자"} · ${item.updated_at || item.created_at || ""}`));
+
+          if (!state.readonly) {
+            const actions = makeEl("div", "card-actions");
+            if (state.confirmDeleteNoticeId === item.id) {
+              const yesBtn = makeEl("button", "btn-ghost danger", "삭제 확인");
+              yesBtn.type = "button";
+              yesBtn.addEventListener("click", () => deleteNotice(item.id));
+              const noBtn = makeEl("button", "btn-ghost", "취소");
+              noBtn.type = "button";
+              noBtn.addEventListener("click", () => { state.confirmDeleteNoticeId = null; renderNotices(); });
+              actions.append(yesBtn, noBtn);
+            } else {
+              const pinBtn = makeEl("button", "btn-ghost", item.pinned ? "고정 해제" : "상단 고정");
+              pinBtn.type = "button";
+              pinBtn.addEventListener("click", () => toggleNoticePin(item.id, !item.pinned));
+
+              const editBtn = makeEl("button", "btn-ghost", "수정");
+              editBtn.type = "button";
+              editBtn.addEventListener("click", () => openNoticeModal(item));
+
+              const delBtn = makeEl("button", "btn-ghost", "삭제");
+              delBtn.type = "button";
+              delBtn.addEventListener("click", () => { state.confirmDeleteNoticeId = item.id; renderNotices(); });
+
+              actions.append(pinBtn, editBtn, delBtn);
+            }
+            meta.appendChild(actions);
+          }
+
+          card.appendChild(meta);
+          container.appendChild(card);
+        }
+      }
+
+      function render() {
+        renderSummary();
+        renderSchedule();
+        renderNotices();
+      }
+
+      // API actions (정적 모드에서는 localStorage에 반영)
+      async function toggleReservationStatus(id, status) {
+        try {
+          if (state.mode === "static") {
+            const data = loadStaticData();
+            const item = data.reservations.find((r) => Number(r.id) === Number(id));
+            if (!item) throw new Error("해당 예약을 찾을 수 없습니다.");
+            item.status = status;
+            item.author = STATIC_AUTHOR;
+            item.updated_at = nowKstStr();
+            state.data = commitStaticData(data);
+            render();
+            showToast(`상태를 '${status}'(으)로 바꿨어요.`);
+            return;
+          }
+          state.data = await api(`api/reservations/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status }),
+          });
+          render();
+          showToast(`상태를 '${status}'(으)로 바꿨어요.`);
+        } catch (e) {
+          showToast(e.message);
+        }
+      }
+
+      async function deleteReservation(id) {
+        try {
+          if (state.mode === "static") {
+            const data = loadStaticData();
+            const idx = data.reservations.findIndex((r) => Number(r.id) === Number(id));
+            if (idx < 0) throw new Error("해당 예약을 찾을 수 없습니다.");
+            data.reservations.splice(idx, 1);
+            state.confirmDeleteResId = null;
+            state.data = commitStaticData(data);
+            render();
+            showToast("예약을 삭제했어요.");
+            return;
+          }
+          state.data = await api(`api/reservations/${id}`, { method: "DELETE" });
+          state.confirmDeleteResId = null;
+          render();
+          showToast("예약을 삭제했어요.");
+        } catch (e) {
+          showToast(e.message);
+        }
+      }
+
+      async function toggleNoticePin(id, pinned) {
+        try {
+          if (state.mode === "static") {
+            const data = loadStaticData();
+            const item = data.notices.find((n) => Number(n.id) === Number(id));
+            if (!item) throw new Error("해당 공지를 찾을 수 없습니다.");
+            item.pinned = pinned ? 1 : 0;
+            item.author = STATIC_AUTHOR;
+            item.updated_at = nowKstStr();
+            state.data = commitStaticData(data);
+            render();
+            showToast(pinned ? "상단에 고정했어요." : "고정을 해제했어요.");
+            return;
+          }
+          state.data = await api(`api/notices/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ pinned }),
+          });
+          render();
+          showToast(pinned ? "상단에 고정했어요." : "고정을 해제했어요.");
+        } catch (e) {
+          showToast(e.message);
+        }
+      }
+
+      async function deleteNotice(id) {
+        try {
+          if (state.mode === "static") {
+            const data = loadStaticData();
+            const idx = data.notices.findIndex((n) => Number(n.id) === Number(id));
+            if (idx < 0) throw new Error("해당 공지를 찾을 수 없습니다.");
+            data.notices.splice(idx, 1);
+            state.confirmDeleteNoticeId = null;
+            state.data = commitStaticData(data);
+            render();
+            showToast("공지를 삭제했어요.");
+            return;
+          }
+          state.data = await api(`api/notices/${id}`, { method: "DELETE" });
+          state.confirmDeleteNoticeId = null;
+          render();
+          showToast("공지를 삭제했어요.");
+        } catch (e) {
+          showToast(e.message);
+        }
+      }
+
+      // Modals
+      function openResModal(item) {
+        el("resId").value = item ? String(item.id) : "";
+        el("resModalTitle").textContent = item ? "예약 수정" : "새 예약 등록";
+        el("resDate").value = item ? item.shoot_date : todayStr();
+        el("resTime").value = item ? item.shoot_time : "11:00";
+        el("resBaby").value = item ? item.baby_name : "";
+        el("resType").value = item ? item.shoot_type : "백일";
+        el("resParent").value = item ? item.parent_name : "";
+        el("resStatus").value = item ? item.status : "예약확정";
+        el("resPhone").value = item ? item.phone : "";
+        el("resConcept").value = item ? item.concept : "";
+        el("resModalBackdrop").classList.add("open");
+        el("resModalBackdrop").setAttribute("aria-hidden", "false");
+      }
+
+      function closeResModal() {
+        el("resModalBackdrop").classList.remove("open");
+        el("resModalBackdrop").setAttribute("aria-hidden", "true");
+      }
+
+      function openNoticeModal(item) {
+        el("noticeId").value = item ? String(item.id) : "";
+        el("noticeModalTitle").textContent = item ? "공지 수정" : "새 공지 작성";
+        el("noticeCategory").value = item ? item.category : "운영안내";
+        el("noticeTitleInput").value = item ? item.title : "";
+        el("noticeBodyInput").value = item ? item.body : "";
+        el("noticePinned").checked = item ? Boolean(item.pinned) : false;
+        el("noticeModalBackdrop").classList.add("open");
+        el("noticeModalBackdrop").setAttribute("aria-hidden", "false");
+      }
+
+      function closeNoticeModal() {
+        el("noticeModalBackdrop").classList.remove("open");
+        el("noticeModalBackdrop").setAttribute("aria-hidden", "true");
+      }
+
+      // Events
+      el("tabSchedule").addEventListener("click", () => setTab("schedule"));
+      el("tabNotices").addEventListener("click", () => setTab("notices"));
+      el("btnAdd").addEventListener("click", () => {
+        if (state.readonly) return;
+        if (state.tab === "schedule") openResModal(null);
+        else openNoticeModal(null);
+      });
+
+      el("scheduleFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        sessionStorage.setItem("studioOrFilter", state.filter);
+        for (const c of el("scheduleFilters").querySelectorAll(".chip")) {
+          c.classList.toggle("active", c === btn);
+        }
+        renderSchedule();
+      });
+
+      el("resModalClose").addEventListener("click", closeResModal);
+      el("resCancelBtn").addEventListener("click", closeResModal);
+      el("resModalBackdrop").addEventListener("click", (e) => {
+        if (e.target === el("resModalBackdrop")) closeResModal();
+      });
+
+      el("noticeModalClose").addEventListener("click", closeNoticeModal);
+      el("noticeCancelBtn").addEventListener("click", closeNoticeModal);
+      el("noticeModalBackdrop").addEventListener("click", (e) => {
+        if (e.target === el("noticeModalBackdrop")) closeNoticeModal();
+      });
+
+      el("resForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = el("resId").value;
+        const payload = {
+          shoot_date: el("resDate").value,
+          shoot_time: el("resTime").value,
+          baby_name: el("resBaby").value.trim(),
+          shoot_type: el("resType").value,
+          parent_name: el("resParent").value.trim(),
+          status: el("resStatus").value,
+          phone: el("resPhone").value.trim(),
+          concept: el("resConcept").value.trim(),
+        };
+        try {
+          if (state.mode === "static") {
+            const data = loadStaticData();
+            const ts = nowKstStr();
+            if (id) {
+              const item = data.reservations.find((r) => Number(r.id) === Number(id));
+              if (!item) throw new Error("해당 예약을 찾을 수 없습니다.");
+              Object.assign(item, payload, { author: STATIC_AUTHOR, updated_at: ts });
+            } else {
+              const newId = data.reservations.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) + 1;
+              data.reservations.push(Object.assign({ id: newId }, payload, { author: STATIC_AUTHOR, updated_at: ts }));
+            }
+            state.data = commitStaticData(data);
+            closeResModal();
+            render();
+            showToast(id ? "예약을 수정했어요." : "새 예약을 등록했어요.");
+            return;
+          }
+          state.data = await api(id ? `api/reservations/${id}` : "api/reservations", {
+            method: id ? "PATCH" : "POST",
+            body: JSON.stringify(payload),
+          });
+          closeResModal();
+          render();
+          showToast(id ? "예약을 수정했어요." : "새 예약을 등록했어요.");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      el("noticeForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = el("noticeId").value;
+        const payload = {
+          category: el("noticeCategory").value,
+          title: el("noticeTitleInput").value.trim(),
+          body: el("noticeBodyInput").value.trim(),
+          pinned: el("noticePinned").checked,
+        };
+        try {
+          if (state.mode === "static") {
+            const data = loadStaticData();
+            const ts = nowKstStr();
+            if (id) {
+              const item = data.notices.find((n) => Number(n.id) === Number(id));
+              if (!item) throw new Error("해당 공지를 찾을 수 없습니다.");
+              item.category = payload.category;
+              item.title = payload.title;
+              item.body = payload.body;
+              item.pinned = payload.pinned ? 1 : 0;
+              item.author = STATIC_AUTHOR;
+              item.updated_at = ts;
+            } else {
+              const newId = data.notices.reduce((m, n) => Math.max(m, Number(n.id) || 0), 0) + 1;
+              data.notices.push({
+                id: newId,
+                title: payload.title,
+                category: payload.category,
+                body: payload.body,
+                pinned: payload.pinned ? 1 : 0,
+                author: STATIC_AUTHOR,
+                created_at: ts,
+                updated_at: ts,
+              });
+            }
+            state.data = commitStaticData(data);
+            closeNoticeModal();
+            render();
+            showToast(id ? "공지를 수정했어요." : "공지를 등록했어요.");
+            return;
+          }
+          state.data = await api(id ? `api/notices/${id}` : "api/notices", {
+            method: id ? "PATCH" : "POST",
+            body: JSON.stringify(payload),
+          });
+          closeNoticeModal();
+          render();
+          showToast(id ? "공지를 수정했어요." : "공지를 등록했어요.");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          syncFromServer(true);
+        }
+      });
+
+      // Init
+      for (const c of el("scheduleFilters").querySelectorAll(".chip")) {
+        c.classList.toggle("active", c.dataset.filter === state.filter);
+      }
+      setTab(state.tab);
+      render();
+      syncFromServer(true);
+    })();
+  </script>
+</body>
+</html>
