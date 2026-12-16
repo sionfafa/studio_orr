@@ -1053,7 +1053,7 @@
       width: 100%;
       max-width: 400px;
       background-color: var(--surface-glass);
-      background-image: var(--card-sheen);
+      background-image: linear-gradient(180deg, rgba(255, 236, 219, 0.55) 0%, rgba(255, 245, 236, 0.16) 26%, rgba(255, 255, 255, 0) 48%), var(--card-sheen);
       border: 1px solid var(--line);
       border-radius: 28px;
       padding: 32px 26px 24px;
@@ -1063,20 +1063,6 @@
       text-align: center;
       overflow: hidden;
       animation: lockIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    .lock-card::before {
-      content: "";
-      position: absolute;
-      top: -118px;
-      left: 50%;
-      width: 340px;
-      height: 230px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(ellipse at 50% 100%, rgba(251, 146, 96, 0.30) 0%, rgba(129, 140, 248, 0.16) 46%, transparent 72%);
-      pointer-events: none;
-      z-index: -1;
     }
 
     @keyframes lockIn {
@@ -1268,7 +1254,9 @@
     /* Gradient polish — dark mode refinements */
     @media (prefers-color-scheme: dark) {
       .summary-row .stat-box::before { opacity: 0.55; }
-      .lock-card::before { opacity: 0.68; }
+      .lock-card {
+        background-image: linear-gradient(180deg, rgba(251, 146, 96, 0.12) 0%, rgba(129, 140, 248, 0.06) 30%, rgba(255, 255, 255, 0) 54%), var(--card-sheen);
+      }
       .lock-badge { border-color: rgba(251, 191, 36, 0.26); }
       .card::after { opacity: 0.70; }
       .stat-box:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 22px 42px -20px rgba(129, 140, 248, 0.30), var(--card-inset); }
