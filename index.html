@@ -1263,6 +1263,483 @@
       .summary-row .stat-box:nth-child(2):hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 22px 42px -20px rgba(16, 185, 129, 0.45), var(--card-inset); }
       .summary-row .stat-box:nth-child(3):hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 22px 42px -20px rgba(245, 158, 11, 0.45), var(--card-inset); }
     }
+
+    /* ── 스케줄 달력 탭 ─────────────────────────────── */
+    .cal-panel {
+      position: relative;
+      background-color: var(--surface-glass);
+      background-image: var(--card-sheen);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-md), var(--card-inset);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .cal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cal-nav-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .cal-nav-btn:hover { border-color: var(--line-strong); background: var(--surface-2); color: var(--ink); }
+    .cal-nav-btn:active { transform: scale(0.94); }
+
+    .cal-month-label {
+      margin: 0 2px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-today-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+      white-space: nowrap;
+      margin-left: 2px;
+    }
+
+    .cal-today-btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 15px;
+      height: 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .legend-swatch.am { background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(99, 102, 241, 0.55); }
+    .legend-swatch.pm { background: rgba(236, 72, 153, 0.16); border: 1px solid rgba(236, 72, 153, 0.55); }
+    .legend-swatch.sun { background: var(--danger-soft); border: 1px solid rgba(220, 38, 38, 0.35); }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0;
+      padding: 2px 0;
+    }
+
+    .cal-weekday.sun { color: var(--danger); }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .cal-cell {
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      min-width: 0;
+      min-height: 88px;
+      padding: 6px 6px 7px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .cal-cell:hover { border-color: var(--line-strong); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+    .cal-cell.is-blank { visibility: hidden; pointer-events: none; }
+
+    .cal-cell.is-sunday { background-color: var(--danger-soft); border-color: rgba(220, 38, 38, 0.14); }
+
+    .cal-cell.is-today { border-color: var(--line-strong); }
+
+    .cal-cell.is-selected {
+      border-color: rgba(99, 102, 241, 0.68);
+      background-image: linear-gradient(155deg, rgba(99, 102, 241, 0.17) 0%, rgba(244, 114, 182, 0.08) 100%);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.18), 0 12px 24px -16px rgba(49, 46, 129, 0.50);
+    }
+
+    .cal-dayrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cal-daynum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 21px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-cell.is-sunday .cal-daynum { color: var(--danger); }
+
+    .cal-cell.is-today .cal-daynum {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+
+    .cal-holiday {
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0;
+      padding: 1px 4px;
+      border-radius: 999px;
+      color: var(--danger);
+      background: rgba(220, 38, 38, 0.10);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cal-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      margin-top: auto;
+    }
+
+    .cal-slot {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+      padding: 2px 5px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .cal-slot.am { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.22); color: #4338CA; }
+    .cal-slot.pm { background: rgba(236, 72, 153, 0.12); border-color: rgba(236, 72, 153, 0.22); color: #BE185D; }
+    .cal-slot.tuning { background: rgba(245, 158, 11, 0.15); border: 1px dashed rgba(217, 119, 6, 0.70); color: #B45309; }
+    .cal-slot.done { opacity: 0.68; }
+
+    .cal-slot-k { flex-shrink: 0; }
+
+    .cal-slot-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    /* 선택한 날짜 상세 */
+    .day-panel {
+      position: relative;
+      background-color: var(--surface-glass);
+      background-image: var(--card-sheen);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md), var(--card-inset);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
+      min-width: 0;
+    }
+
+    .day-panel::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      right: 22px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--card-top-line);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .day-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .day-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+    }
+
+    .day-weekday {
+      margin-left: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .day-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 2px; }
+
+    .slot-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .slot-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 14px 15px 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background-color: var(--surface-glass);
+      box-shadow: var(--shadow-sm), var(--card-inset);
+    }
+
+    .slot-card.am { background-image: linear-gradient(140deg, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0.02) 62%); }
+    .slot-card.pm { background-image: linear-gradient(140deg, rgba(236, 72, 153, 0.12) 0%, rgba(236, 72, 153, 0.02) 62%); }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      flex-wrap: wrap;
+    }
+
+    .slot-ident { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
+
+    .slot-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .slot-dot.am { background: #6366F1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18); }
+    .slot-dot.pm { background: #EC4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.16); }
+
+    .slot-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .slot-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .slot-booking {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .slot-booking-main { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+
+    .slot-baby {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .slot-parent { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; }
+
+    .slot-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+    .slot-concept {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .slot-actions { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
+
+    .slot-empty {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .slot-empty-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .slot-empty-text::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px var(--ok-soft);
+    }
+
+    .slot-add-btn { padding: 9px 14px; font-size: 12.5px; }
+
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    @media (prefers-color-scheme: dark) {
+      .cal-cell { background: #1B1E25; }
+      .cal-cell.is-sunday { background-color: rgba(239, 68, 68, 0.09); border-color: rgba(248, 113, 113, 0.20); }
+      .cal-slot.am { background: rgba(99, 102, 241, 0.24); border-color: rgba(129, 140, 248, 0.32); color: #C7D2FE; }
+      .cal-slot.pm { background: rgba(236, 72, 153, 0.22); border-color: rgba(244, 114, 182, 0.30); color: #FBCFE8; }
+      .cal-slot.tuning { background: rgba(245, 158, 11, 0.16); border: 1px dashed rgba(251, 191, 36, 0.60); color: #FCD34D; }
+      .cal-holiday { background: rgba(248, 113, 113, 0.16); }
+      .legend-swatch.am { background: rgba(99, 102, 241, 0.30); border-color: rgba(129, 140, 248, 0.65); }
+      .legend-swatch.pm { background: rgba(236, 72, 153, 0.28); border-color: rgba(244, 114, 182, 0.65); }
+      .legend-swatch.sun { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.45); }
+      .slot-card.am { background-image: linear-gradient(140deg, rgba(99, 102, 241, 0.17) 0%, rgba(99, 102, 241, 0.02) 62%); }
+      .slot-card.pm { background-image: linear-gradient(140deg, rgba(236, 72, 153, 0.15) 0%, rgba(236, 72, 153, 0.02) 62%); }
+      .cal-cell.is-selected {
+        background-image: linear-gradient(155deg, rgba(99, 102, 241, 0.22) 0%, rgba(244, 114, 182, 0.10) 100%);
+        box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.24), 0 12px 24px -16px rgba(0, 0, 0, 0.60);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .slot-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .cal-panel { padding: 12px 8px 10px; border-radius: var(--radius-lg); }
+      .cal-top { margin-bottom: 9px; gap: 6px 8px; }
+      .cal-nav-btn { width: 30px; height: 30px; font-size: 16px; }
+      .cal-month-label { font-size: 17px; }
+      .cal-today-btn { padding: 6px 10px; font-size: 11.5px; }
+      .cal-legend { font-size: 10.5px; gap: 4px 8px; }
+      .legend-swatch { width: 12px; height: 8px; }
+      .cal-weekdays, .cal-grid { gap: 3px; }
+      .cal-weekday { font-size: 10px; }
+      .cal-cell { min-height: 68px; padding: 4px 3px 5px; border-radius: 10px; gap: 3px; }
+      .cal-daynum { font-size: 12px; min-width: 17px; }
+      .cal-cell.is-today .cal-daynum { padding: 1px 5px; }
+      .cal-holiday { font-size: 8px; padding: 0 3px; }
+      .cal-slot { justify-content: center; gap: 2px; padding: 2px 2px; font-size: 9.5px; border-radius: 6px; }
+      .cal-slot-name { display: none; }
+      .day-panel { padding: 15px 13px; border-radius: var(--radius-lg); }
+      .day-title { font-size: 19px; }
+      .day-weekday { font-size: 14px; }
+      .slot-card { padding: 12px 13px; }
+      .tabs .tab-btn { padding: 8px 12px; font-size: 12.5px; }
+    }
   </style>
 </head>
 <body>
@@ -1319,18 +1796,49 @@
     <div class="toolbar">
       <div class="tabs" role="tablist">
         <button type="button" class="tab-btn active" id="tabSchedule" role="tab" aria-selected="true">예약일정</button>
+        <button type="button" class="tab-btn" id="tabCalendar" role="tab" aria-selected="false">스케줄</button>
         <button type="button" class="tab-btn" id="tabNotices" role="tab" aria-selected="false">공지사항</button>
       </div>
       <button type="button" class="btn-primary" id="btnAdd">+ 새 예약 등록</button>
     </div>
 
+    <div class="filter-row" id="scheduleFilters">
+      <button type="button" class="chip active" data-filter="upcoming">예정 · 진행중</button>
+      <button type="button" class="chip" data-filter="all">전체 보기</button>
+      <button type="button" class="chip" data-filter="done">촬영완료 · 취소</button>
+    </div>
+
     <main id="panelSchedule">
-      <div class="filter-row" id="scheduleFilters">
-        <button type="button" class="chip active" data-filter="upcoming">예정 · 진행중</button>
-        <button type="button" class="chip" data-filter="all">전체 보기</button>
-        <button type="button" class="chip" data-filter="done">촬영완료 · 취소</button>
-      </div>
       <div id="scheduleList"></div>
+    </main>
+
+    <main id="panelCalendar" class="hidden">
+      <section class="cal-panel" aria-label="월간 스케줄 달력">
+        <div class="cal-top">
+          <div class="cal-nav">
+            <button type="button" class="cal-nav-btn" id="calPrev" aria-label="이전 달">‹</button>
+            <h3 class="cal-month-label" id="calMonthLabel"></h3>
+            <button type="button" class="cal-today-btn" id="calToday">오늘</button>
+            <button type="button" class="cal-nav-btn" id="calNext" aria-label="다음 달">›</button>
+          </div>
+          <div class="cal-legend" aria-label="범례">
+            <span class="legend-item"><span class="legend-swatch am"></span>오전(1부)</span>
+            <span class="legend-item"><span class="legend-swatch pm"></span>오후(2부)</span>
+            <span class="legend-item"><span class="legend-swatch sun"></span>일요일(휴무)</span>
+          </div>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span class="cal-weekday sun">일</span>
+          <span class="cal-weekday">월</span>
+          <span class="cal-weekday">화</span>
+          <span class="cal-weekday">수</span>
+          <span class="cal-weekday">목</span>
+          <span class="cal-weekday">금</span>
+          <span class="cal-weekday">토</span>
+        </div>
+        <div class="cal-grid" id="calGrid" role="group" aria-label="월간 달력"></div>
+      </section>
+      <section class="day-panel" id="dayPanel" aria-live="polite" aria-label="선택한 날짜 예약 상세"></section>
     </main>
 
     <main id="panelNotices" class="hidden">
@@ -1497,6 +2005,8 @@
         data: { studio: "스튜디오 오르", reservations: [], notices: [] },
         tab: sessionStorage.getItem("studioOrTab") || "schedule",
         filter: sessionStorage.getItem("studioOrFilter") || "upcoming",
+        calMonth: todayStr().slice(0, 7),
+        selectedDate: todayStr(),
         connected: false,
         syncing: false,
         session: null,
@@ -1520,6 +2030,43 @@
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || "");
         if (!m) return -1;
         return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay();
+      }
+
+      // ── 스케줄 달력 헬퍼 ─────────────────────────────
+      const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+      const CAL_SLOTS = [
+        { key: "am", title: "오전 · 1부", time: "10:00 ~ 12:00", start: "10:00", end: "12:00", addLabel: "+ 오전(1부) 예약" },
+        { key: "pm", title: "오후 · 2부", time: "13:00 ~ 15:00", start: "13:00", end: "15:00", addLabel: "+ 오후(2부) 예약" },
+      ];
+
+      function formatKoreanDate(dateStr) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || "");
+        if (!m) return dateStr || "";
+        return `${Number(m[1])}년 ${Number(m[2])}월 ${Number(m[3])}일`;
+      }
+
+      function formatKoreanDateWeekday(dateStr) {
+        const wd = weekdayOf(dateStr);
+        return `${formatKoreanDate(dateStr)}${wd >= 0 ? ` (${WEEKDAYS[wd]})` : ""}`;
+      }
+
+      function shiftMonth(monthStr, delta) {
+        const m = /^(\d{4})-(\d{2})$/.exec(monthStr || "");
+        if (!m) return monthStr;
+        const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1 + delta, 1));
+        return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+      }
+
+      // 활성 예약(취소 제외) 기준 오전(1부) = 12:00 이전 시작, 오후(2부) = 12:00 이후 시작
+      function isSlotAm(shootTime) {
+        return String(shootTime || "") < "12:00";
+      }
+
+      function activeReservationsOn(dateStr) {
+        return (state.data.reservations || [])
+          .filter((r) => r.shoot_date === dateStr && r.status !== "취소")
+          .slice()
+          .sort((a, b) => String(a.shoot_time || "").localeCompare(String(b.shoot_time || "")) || Number(a.id || 0) - Number(b.id || 0));
       }
 
       function showToast(msg) {
@@ -1709,16 +2256,39 @@
       }
 
       function setTab(tab) {
+        if (tab !== "schedule" && tab !== "calendar" && tab !== "notices") tab = "schedule";
         state.tab = tab;
         sessionStorage.setItem("studioOrTab", tab);
-        const isSchedule = tab === "schedule";
-        el("tabSchedule").classList.toggle("active", isSchedule);
-        el("tabSchedule").setAttribute("aria-selected", String(isSchedule));
-        el("tabNotices").classList.toggle("active", !isSchedule);
-        el("tabNotices").setAttribute("aria-selected", String(!isSchedule));
-        el("panelSchedule").classList.toggle("hidden", !isSchedule);
-        el("panelNotices").classList.toggle("hidden", isSchedule);
-        el("btnAdd").textContent = isSchedule ? "+ 새 예약 등록" : "+ 새 공지 작성";
+        const tabButtons = { schedule: el("tabSchedule"), calendar: el("tabCalendar"), notices: el("tabNotices") };
+        for (const [key, btn] of Object.entries(tabButtons)) {
+          const active = key === tab;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        }
+        el("panelSchedule").classList.toggle("hidden", tab !== "schedule");
+        el("panelCalendar").classList.toggle("hidden", tab !== "calendar");
+        el("panelNotices").classList.toggle("hidden", tab !== "notices");
+        el("scheduleFilters").classList.toggle("hidden", tab !== "schedule");
+        el("btnAdd").textContent = tab === "notices" ? "+ 새 공지 작성" : "+ 새 예약 등록";
+      }
+
+      function moveCalendarMonth(delta) {
+        const next = shiftMonth(state.calMonth, delta);
+        state.calMonth = next;
+        if (!state.selectedDate || state.selectedDate.slice(0, 7) !== next) {
+          const today = todayStr();
+          state.selectedDate = today.slice(0, 7) === next ? today : `${next}-01`;
+        }
+        renderCalendar();
+        renderDayPanel();
+      }
+
+      function goCalendarToday() {
+        const today = todayStr();
+        state.calMonth = today.slice(0, 7);
+        state.selectedDate = today;
+        renderCalendar();
+        renderDayPanel();
       }
 
       function renderSummary() {
@@ -1918,9 +2488,179 @@
         }
       }
 
+      function makeCalSlotBadge(kind, list) {
+        const badge = makeEl("span", `cal-slot ${kind}`);
+        if (list.every((r) => r.status === "일정조율")) badge.classList.add("tuning");
+        if (list.every((r) => r.status === "촬영완료")) badge.classList.add("done");
+        badge.appendChild(makeEl("span", "cal-slot-k", kind === "am" ? "오전" : "오후"));
+        const first = list[0] || {};
+        const name = (first.baby_name || "예약") + (list.length > 1 ? ` +${list.length - 1}` : "");
+        badge.appendChild(makeEl("span", "cal-slot-name", `· ${name}`));
+        badge.title = list.map((r) => `${r.baby_name || "예약"} · ${r.status || ""}${r.shoot_time ? " · " + r.shoot_time : ""}`).join("\n");
+        return badge;
+      }
+
+      function calCellAriaLabel(dateStr, amList, pmList) {
+        const parts = [formatKoreanDateWeekday(dateStr)];
+        if (weekdayOf(dateStr) === 0) parts.push("정기휴무");
+        parts.push(amList.length ? `오전 예약 ${amList.length}건` : "오전 예약 없음");
+        parts.push(pmList.length ? `오후 예약 ${pmList.length}건` : "오후 예약 없음");
+        return parts.join(", ");
+      }
+
+      function renderCalendar() {
+        const grid = el("calGrid");
+        if (!grid) return;
+        grid.textContent = "";
+
+        let ym = /^(\d{4})-(\d{2})$/.exec(state.calMonth || "");
+        if (!ym) {
+          state.calMonth = todayStr().slice(0, 7);
+          ym = /^(\d{4})-(\d{2})$/.exec(state.calMonth);
+        }
+        const year = Number(ym[1]);
+        const month = Number(ym[2]);
+        el("calMonthLabel").textContent = `${year}년 ${month}월`;
+
+        const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+        const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        const today = todayStr();
+
+        for (let i = 0; i < firstWeekday; i++) {
+          grid.appendChild(makeEl("div", "cal-cell is-blank"));
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = `${state.calMonth}-${String(day).padStart(2, "0")}`;
+          const wd = (firstWeekday + day - 1) % 7;
+          const active = activeReservationsOn(dateStr);
+          const amList = active.filter((r) => isSlotAm(r.shoot_time));
+          const pmList = active.filter((r) => !isSlotAm(r.shoot_time));
+
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cal-cell";
+          cell.dataset.date = dateStr;
+          if (wd === 0) cell.classList.add("is-sunday");
+          if (dateStr === today) cell.classList.add("is-today");
+          if (dateStr === state.selectedDate) cell.classList.add("is-selected");
+          cell.setAttribute("aria-pressed", String(dateStr === state.selectedDate));
+          cell.setAttribute("aria-label", calCellAriaLabel(dateStr, amList, pmList));
+
+          const dayRow = makeEl("span", "cal-dayrow");
+          dayRow.appendChild(makeEl("span", "cal-daynum", day));
+          if (wd === 0) dayRow.appendChild(makeEl("span", "cal-holiday", "휴무"));
+          cell.appendChild(dayRow);
+
+          if (amList.length || pmList.length) {
+            const slots = makeEl("span", "cal-slots");
+            if (amList.length) slots.appendChild(makeCalSlotBadge("am", amList));
+            if (pmList.length) slots.appendChild(makeCalSlotBadge("pm", pmList));
+            cell.appendChild(slots);
+          }
+          grid.appendChild(cell);
+        }
+
+        const filled = firstWeekday + daysInMonth;
+        const trailing = (7 - (filled % 7)) % 7;
+        for (let i = 0; i < trailing; i++) {
+          grid.appendChild(makeEl("div", "cal-cell is-blank"));
+        }
+      }
+
+      function renderDayPanel() {
+        const panel = el("dayPanel");
+        if (!panel) return;
+        panel.textContent = "";
+
+        const dateStr = state.selectedDate;
+        const wd = weekdayOf(dateStr);
+        if (wd < 0) return;
+        const isToday = dateStr === todayStr();
+        const isSunday = wd === 0;
+
+        const head = makeEl("div", "day-head");
+        const titleWrap = makeEl("div", "day-title-wrap");
+        titleWrap.appendChild(makeEl("div", "day-eyebrow", "선택한 날짜"));
+        const title = makeEl("h3", "day-title", formatKoreanDate(dateStr));
+        title.appendChild(makeEl("span", "day-weekday", `(${WEEKDAYS[wd]})`));
+        titleWrap.appendChild(title);
+        head.appendChild(titleWrap);
+
+        const tags = makeEl("div", "day-tags");
+        if (isToday) tags.appendChild(makeEl("span", "today-tag", "오늘"));
+        if (isSunday) tags.appendChild(makeEl("span", "sunday-tag", "정기휴무"));
+        head.appendChild(tags);
+        panel.appendChild(head);
+
+        const active = activeReservationsOn(dateStr);
+        const cards = makeEl("div", "slot-cards");
+
+        for (const slot of CAL_SLOTS) {
+          const list = active.filter((r) => (slot.key === "am" ? isSlotAm(r.shoot_time) : !isSlotAm(r.shoot_time)));
+          const card = makeEl("article", `slot-card ${slot.key}` + (list.length ? " has-bookings" : " is-open"));
+
+          const top = makeEl("div", "slot-top");
+          const ident = makeEl("div", "slot-ident");
+          ident.appendChild(makeEl("span", `slot-dot ${slot.key}`));
+          ident.appendChild(makeEl("span", "slot-title", slot.title));
+          ident.appendChild(makeEl("span", "slot-time", slot.time));
+          top.appendChild(ident);
+          card.appendChild(top);
+
+          if (list.length === 0) {
+            const empty = makeEl("div", "slot-empty");
+            empty.appendChild(makeEl("span", "slot-empty-text", "예약 가능"));
+            const addBtn = makeEl("button", "btn-primary slot-add-btn", slot.addLabel);
+            addBtn.type = "button";
+            addBtn.disabled = !state.connected;
+            addBtn.addEventListener("click", () => {
+              if (!state.connected) return;
+              openResModal(null, { shoot_date: state.selectedDate, start: slot.start, end: slot.end });
+            });
+            empty.appendChild(addBtn);
+            card.appendChild(empty);
+          } else {
+            for (const item of list) {
+              const booking = makeEl("div", "slot-booking");
+              const main = makeEl("div", "slot-booking-main");
+              const baby = makeEl("div", "slot-baby", item.baby_name || "이름 없음");
+              if (item.parent_name) baby.appendChild(makeEl("span", "slot-parent", ` · ${item.parent_name}`));
+              main.appendChild(baby);
+
+              const meta = makeEl("div", "slot-meta");
+              const typeValue = item.shoot_type || "상담";
+              meta.appendChild(makeEl("span", `pill type-${typeValue}`, TYPE_LABELS[typeValue] || typeValue));
+              meta.appendChild(makeStatusPill(item.status));
+              if (item.shoot_time) {
+                meta.appendChild(makeEl("span", "pill session", item.shoot_end_time ? `${item.shoot_time} ~ ${item.shoot_end_time}` : item.shoot_time));
+              }
+              main.appendChild(meta);
+
+              if (item.concept) main.appendChild(makeEl("div", "slot-concept", `컨셉 · ${item.concept}`));
+              if (item.phone) main.appendChild(makeEl("div", "slot-concept", `연락처 · ${item.phone}`));
+              booking.appendChild(main);
+
+              const actions = makeEl("div", "slot-actions");
+              const editBtn = makeEl("button", "btn-ghost", "수정");
+              editBtn.type = "button";
+              editBtn.disabled = !state.connected;
+              editBtn.addEventListener("click", () => openResModal(item));
+              actions.appendChild(editBtn);
+              booking.appendChild(actions);
+              card.appendChild(booking);
+            }
+          }
+          cards.appendChild(card);
+        }
+        panel.appendChild(cards);
+      }
+
       function render() {
         renderSummary();
         renderSchedule();
+        renderCalendar();
+        renderDayPanel();
         renderNotices();
       }
 
@@ -2030,12 +2770,13 @@
         }
       }
 
-      function openResModal(item) {
+      function openResModal(item, opts) {
+        const prefill = opts || {};
         el("resId").value = item ? String(item.id) : "";
         el("resModalTitle").textContent = item ? "예약 수정" : "새 예약 등록";
-        el("resDate").value = item ? item.shoot_date : todayStr();
-        el("resTime").value = item ? (item.shoot_time || "") : SESSIONS[0].start;
-        el("resEndTime").value = item ? (item.shoot_end_time || "") : SESSIONS[0].end;
+        el("resDate").value = item ? item.shoot_date : (prefill.shoot_date || todayStr());
+        el("resTime").value = item ? (item.shoot_time || "") : (prefill.start || SESSIONS[0].start);
+        el("resEndTime").value = item ? (item.shoot_end_time || "") : (prefill.end || SESSIONS[0].end);
         el("resTime").dataset.prevStart = el("resTime").value;
         el("resBaby").value = item ? item.baby_name : "";
         el("resType").value = item ? item.shoot_type : "백일";
@@ -2072,11 +2813,23 @@
 
       // Events
       el("tabSchedule").addEventListener("click", () => setTab("schedule"));
+      el("tabCalendar").addEventListener("click", () => setTab("calendar"));
       el("tabNotices").addEventListener("click", () => setTab("notices"));
+      el("calPrev").addEventListener("click", () => moveCalendarMonth(-1));
+      el("calNext").addEventListener("click", () => moveCalendarMonth(1));
+      el("calToday").addEventListener("click", goCalendarToday);
+      el("calGrid").addEventListener("click", (e) => {
+        const cell = e.target.closest(".cal-cell[data-date]");
+        if (!cell) return;
+        state.selectedDate = cell.dataset.date;
+        renderCalendar();
+        renderDayPanel();
+      });
       el("btnAdd").addEventListener("click", () => {
         if (state.readonly) return;
-        if (state.tab === "schedule") openResModal(null);
-        else openNoticeModal(null);
+        if (state.tab === "notices") openNoticeModal(null);
+        else if (state.tab === "calendar") openResModal(null, { shoot_date: state.selectedDate });
+        else openResModal(null);
       });
       el("dbBadge").addEventListener("click", () => syncFromServer(false));
 
