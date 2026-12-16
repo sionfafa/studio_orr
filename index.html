@@ -4,47 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>스튜디오 오르</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #F8F9FA;
+      --bg-glass: rgba(248, 249, 250, 0.82);
       --surface: #FFFFFF;
-      --surface-soft: #F3EFE8;
-      --ink: #2C2825;
-      --ink-muted: #78716A;
-      --line: #E6DFD5;
-      --sage: #5F7161;
-      --sage-soft: #EBF0EB;
-      --gold: #B9803B;
-      --gold-soft: #F7EFE2;
-      --rose: #9E5872;
-      --rose-soft: #F4E9ED;
-      --danger: #B84A39;
-      --danger-soft: #FAEBE8;
-      --done: #6B7280;
-      --done-soft: #EFEFEF;
-      --shadow: 0 2px 10px rgba(44, 40, 37, 0.05);
-      --radius: 16px;
+      --surface-2: #F1F3F5;
+      --surface-3: #E9ECEF;
+      --ink: #18181B;
+      --ink-2: #3F3F46;
+      --muted: #71717A;
+      --faint: #A1A1AA;
+      --line: rgba(0, 0, 0, 0.07);
+      --line-strong: rgba(0, 0, 0, 0.13);
+      --accent: #18181B;
+      --accent-ink: #FFFFFF;
+      --tab-active-bg: #FFFFFF;
+      --ok: #10B981;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --gold: #B45309;
+      --gold-soft: #FFF4E5;
+      --glow-1: rgba(99, 102, 241, 0.10);
+      --glow-2: rgba(236, 72, 153, 0.07);
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 28px -16px rgba(16, 24, 40, 0.18);
+      --shadow-lg: 0 28px 72px -18px rgba(16, 24, 40, 0.32);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #181614;
-        --surface: #23201D;
-        --surface-soft: #2D2925;
-        --ink: #F2ECE4;
-        --ink-muted: #A49B91;
-        --line: #36312C;
-        --sage: #8FA891;
-        --sage-soft: #263127;
-        --gold: #DDA562;
-        --gold-soft: #33291E;
-        --rose: #DF9AB4;
-        --rose-soft: #36222B;
-        --danger: #E07A6B;
-        --danger-soft: #382320;
-        --done: #9CA3AF;
-        --done-soft: #2D2D30;
-        --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+        --bg: #0D0E12;
+        --bg-glass: rgba(13, 14, 18, 0.82);
+        --surface: #16181D;
+        --surface-2: #1E2128;
+        --surface-3: #282C35;
+        --ink: #F4F5F7;
+        --ink-2: #D4D7DD;
+        --muted: #9CA3AF;
+        --faint: #6B7280;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        --accent: #F4F5F7;
+        --accent-ink: #111318;
+        --tab-active-bg: #2B2F3A;
+        --ok: #34D399;
+        --ok-soft: rgba(52, 211, 153, 0.16);
+        --danger: #F87171;
+        --danger-soft: rgba(239, 68, 68, 0.14);
+        --gold: #FCD34D;
+        --gold-soft: rgba(245, 158, 11, 0.15);
+        --glow-1: rgba(99, 102, 241, 0.16);
+        --glow-2: rgba(236, 72, 153, 0.09);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 30px -16px rgba(0, 0, 0, 0.65);
+        --shadow-lg: 0 28px 72px -18px rgba(0, 0, 0, 0.7);
       }
     }
 
@@ -53,17 +73,28 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--ink);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      background-image:
+        radial-gradient(900px 420px at 8% -12%, var(--glow-1), transparent 65%),
+        radial-gradient(700px 360px at 100% -8%, var(--glow-2), transparent 60%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
     }
 
     .wrap {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+      padding: 28px 20px calc(56px + env(safe-area-inset-bottom));
     }
 
     /* Header */
@@ -71,33 +102,31 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
+      gap: 16px;
+      padding-bottom: 4px;
     }
 
     .brand-eyebrow {
       font-size: 11px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--sage);
-      font-weight: 600;
-      margin-bottom: 2px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .brand-title {
       margin: 0;
-      font-family: "Hahmlet", serif;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
     }
 
     .brand-sub {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--ink-muted);
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
     }
 
     .header-status {
@@ -106,80 +135,145 @@
       align-items: flex-end;
       gap: 6px;
       flex-shrink: 0;
+      padding-top: 4px;
     }
 
     .db-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: var(--sage-soft);
-      color: var(--sage);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      user-select: none;
+      white-space: nowrap;
     }
 
-    .db-pill.readonly {
-      background: var(--surface-soft);
-      color: var(--ink-muted);
+    .db-pill:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-md);
     }
 
     .db-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: currentColor;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px var(--ok-soft);
+      animation: livePulse 2.2s ease-in-out infinite;
+      flex-shrink: 0;
     }
 
-    /* Summary strip */
+    .db-pill.offline .db-dot {
+      background: #EF4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16);
+      animation: none;
+    }
+
+    .db-pill.offline { color: var(--danger); }
+
+    .db-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--faint);
+      padding-right: 4px;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+
+    /* Summary bento */
     .summary-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 20px;
     }
 
     .stat-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 12px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 15px;
+      box-shadow: var(--shadow-md);
       min-width: 0;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 2px 4px rgba(16, 24, 40, 0.04), 0 18px 36px -16px rgba(16, 24, 40, 0.2);
     }
 
     .stat-label {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .stat-value {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink);
+    .stat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    /* Tabs + Action bar */
+    .stat-dot.dot-indigo { background: #6366F1; }
+    .stat-dot.dot-emerald { background: #10B981; }
+    .stat-dot.dot-amber { background: #F59E0B; }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    /* Sticky toolbar */
     .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin: 14px 0 16px;
+      gap: 12px;
+      margin: 0 -10px 16px;
+      padding: 10px;
+      background: var(--bg-glass);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-radius: 20px;
       flex-wrap: wrap;
     }
 
     .tabs {
       display: inline-flex;
-      background: var(--surface-soft);
+      gap: 2px;
+      background: var(--surface-2);
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 999px;
       border: 1px solid var(--line);
       min-width: 0;
     }
@@ -187,66 +281,82 @@
     .tab-btn {
       border: 0;
       background: transparent;
-      color: var(--ink-muted);
+      color: var(--muted);
       font-family: inherit;
       font-size: 14px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 9px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 9px 20px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
     }
 
     .tab-btn.active {
-      background: var(--surface);
+      background: var(--tab-active-bg);
       color: var(--ink);
-      box-shadow: var(--shadow);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 2px 8px rgba(16, 24, 40, 0.06);
     }
 
     .btn-primary {
       border: 0;
-      background: var(--sage);
-      color: #FFFFFF;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 11px 18px;
+      border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 6px 16px -6px rgba(16, 24, 40, 0.45);
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
     }
 
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(16, 24, 40, 0.5); }
+    .btn-primary:active { transform: translateY(0); }
+
     .btn-primary:disabled {
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
     }
 
     /* Filter chips */
     .filter-row {
       display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .chip {
       border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--ink-muted);
+      color: var(--muted);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 12px;
+      letter-spacing: -0.01em;
+      padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
+    .chip:hover { border-color: var(--line-strong); color: var(--ink-2); }
+
     .chip.active {
-      border-color: var(--sage);
-      background: var(--sage-soft);
-      color: var(--sage);
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: var(--shadow-sm);
     }
 
     /* Wide layout support */
@@ -259,7 +369,7 @@
       .cards-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 14px;
       }
     }
 
@@ -267,51 +377,66 @@
       .cards-grid {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
     }
 
     /* Date group */
     .date-group {
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .date-heading {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 0 0 8px;
-      font-family: "JetBrains Mono", "Pretendard", sans-serif;
+      margin: 0 0 10px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
     }
 
     .today-tag {
-      font-family: "Pretendard", sans-serif;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--gold-soft);
-      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      letter-spacing: 0;
     }
 
     /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: 0 2px 4px rgba(16, 24, 40, 0.04), 0 20px 40px -18px rgba(16, 24, 40, 0.24);
     }
 
     .card.is-done {
-      opacity: 0.72;
+      opacity: 0.66;
     }
 
     .card-top {
@@ -323,10 +448,13 @@
     }
 
     .time-badge {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+      line-height: 1.1;
     }
 
     .badges {
@@ -337,42 +465,106 @@
     }
 
     .pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 7px;
-      background: var(--surface-soft);
-      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      line-height: 1.4;
     }
 
-    .pill.type-백일 { background: var(--sage-soft); color: var(--sage); }
-    .pill.type-돌 { background: var(--gold-soft); color: var(--gold); }
-    .pill.type-감성컨셉 { background: var(--rose-soft); color: var(--rose); }
-    .pill.status-예약확정 { background: var(--sage-soft); color: var(--sage); }
-    .pill.status-일정조율 { background: var(--gold-soft); color: var(--gold); }
-    .pill.status-촬영완료 { background: var(--done-soft); color: var(--done); }
-    .pill.status-취소 { background: var(--danger-soft); color: var(--danger); }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .pill.type-백일 { background: #EEF2FF; color: #4F46E5; }
+    .pill.type-돌 { background: #FFF4E5; color: #C2650A; }
+    .pill.type-감성컨셉 { background: #F4EEFF; color: #7C4DDB; }
+    .pill.type-성장\/가족 { background: #E6F7F3; color: #0E8F80; }
+    .pill.type-상담 { background: #F1F3F5; color: #475569; }
+
+    .pill.status-예약확정 { background: #ECFDF5; color: #047857; }
+    .pill.status-일정조율 { background: #FFF7E6; color: #B45309; }
+    .pill.status-촬영완료 { background: #F1F5F9; color: #64748B; }
+    .pill.status-취소 { background: #FEF2F2; color: #B91C1C; }
 
     .card-title {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       margin: 0;
       word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .card-parent {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .card-concept {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .concept-label {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--faint);
+      letter-spacing: 0.02em;
+      padding-top: 2px;
+    }
+
+    .concept-text {
+      white-space: pre-wrap;
+      min-width: 0;
     }
 
     .card-sub {
       font-size: 13px;
-      color: var(--ink-muted);
+      color: var(--muted);
       margin: 0;
       word-break: break-word;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--faint);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
     }
 
     .card-body-text {
       font-size: 14px;
-      color: var(--ink);
+      color: var(--ink-2);
       white-space: pre-wrap;
       word-break: break-word;
       margin: 2px 0;
+      line-height: 1.65;
     }
 
     .card-meta {
@@ -380,10 +572,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-      font-size: 11px;
-      color: var(--ink-muted);
+      margin-top: 2px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--faint);
       flex-wrap: wrap;
     }
 
@@ -395,59 +588,95 @@
 
     .btn-ghost {
       border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
+      background: transparent;
+      color: var(--ink-2);
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 8px;
+      letter-spacing: -0.01em;
+      padding: 6px 12px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
     }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .btn-ghost:active { transform: scale(0.97); }
+
+    .btn-ghost.solid {
+      background: var(--surface-2);
+      border-color: transparent;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .btn-ghost.solid:hover { background: var(--surface-3); }
 
     .btn-ghost.danger {
       color: var(--danger);
-      border-color: var(--danger-soft);
       background: var(--danger-soft);
+      border-color: transparent;
     }
+
+    .btn-ghost.danger:hover { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
 
     /* Notice card */
     .notice-card.pinned {
-      border-color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 14px 32px -18px rgba(245, 158, 11, 0.45);
     }
 
     .pin-mark {
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--gold);
       background: var(--gold-soft);
-      padding: 3px 8px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .pin-mark::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
     }
 
     /* Empty & toast */
     .empty {
       text-align: center;
-      padding: 36px 16px;
+      padding: 48px 16px;
       background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: var(--radius);
-      color: var(--ink-muted);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-xl);
+      color: var(--muted);
       font-size: 14px;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
+      bottom: calc(22px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
       background: var(--ink);
       color: var(--bg);
       font-size: 13px;
-      font-weight: 600;
-      padding: 10px 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 11px 18px;
       border-radius: 999px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
       z-index: 60;
       display: none;
       max-width: 90vw;
@@ -458,7 +687,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 18, 16, 0.55);
+      background: rgba(13, 14, 18, 0.48);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -481,23 +712,23 @@
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      border-radius: 24px;
+      padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-lg);
     }
 
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .modal-title {
       margin: 0;
-      font-family: "Hahmlet", serif;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
     }
 
     .field {
@@ -508,8 +739,8 @@
       display: block;
       font-size: 12px;
       font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
     .field input,
@@ -519,11 +750,31 @@
       font-family: inherit;
       font-size: 14px;
       color: var(--ink);
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        box-shadow: 0 0 0 3px rgba(244, 245, 247, 0.12);
+      }
+    }
+
+    .field textarea { resize: vertical; }
 
     .field-row {
       display: grid;
@@ -538,46 +789,90 @@
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 14px;
+      color: var(--ink-2);
     }
 
     .check-row input {
-      width: auto;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink);
     }
 
     .modal-foot {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
+    }
+
+    .modal-foot .btn-ghost {
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+
+    .modal-foot .btn-primary {
+      border-radius: 12px;
+      padding: 10px 18px;
     }
 
     .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 20px 14px calc(48px + env(safe-area-inset-bottom)); }
+      .brand-title { font-size: 26px; }
+      .header { flex-direction: column; gap: 12px; }
+      .header-status { align-items: flex-start; flex-direction: row; align-items: center; gap: 8px; padding-top: 0; }
+      .summary-row { gap: 8px; margin: 16px 0; }
+      .stat-box { padding: 13px 13px 12px; }
+      .stat-value { font-size: 24px; }
+      .stat-label { font-size: 11px; }
+      .toolbar { margin: 0 -6px 14px; padding: 8px 6px; }
+      .tab-btn { padding: 8px 15px; font-size: 13px; }
+      .btn-primary { padding: 10px 15px; font-size: 13px; }
+      .time-badge { font-size: 20px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    /* Dark pill tints */
+    @media (prefers-color-scheme: dark) {
+      .pill.type-백일 { background: rgba(99, 102, 241, 0.18); color: #A5B4FC; }
+      .pill.type-돌 { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+      .pill.type-감성컨셉 { background: rgba(139, 92, 246, 0.2); color: #C4B5FD; }
+      .pill.type-성장\/가족 { background: rgba(20, 184, 166, 0.16); color: #5EEAD4; }
+      .pill.type-상담 { background: rgba(255, 255, 255, 0.07); color: #CBD5E1; }
+      .pill.status-예약확정 { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; }
+      .pill.status-일정조율 { background: rgba(245, 158, 11, 0.15); color: #FCD34D; }
+      .pill.status-촬영완료 { background: rgba(148, 163, 184, 0.15); color: #94A3B8; }
+      .pill.status-취소 { background: rgba(239, 68, 68, 0.15); color: #FCA5A5; }
+      .notice-card.pinned { border-color: rgba(245, 158, 11, 0.5); }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="header">
       <div>
-        <div class="brand-eyebrow">Baby 100 · Dol Photography</div>
+        <div class="brand-eyebrow">Studio Orr · Baby 100 &amp; Dol Photography</div>
         <h1 class="brand-title">스튜디오 오르</h1>
         <p class="brand-sub">백일 · 돌 촬영 예약 및 스튜디오 운영 공지 보드</p>
       </div>
       <div class="header-status">
-        <span id="dbBadge" class="db-pill"><span class="db-dot"></span><span id="dbBadgeText">DB 연결됨</span></span>
+        <span id="dbBadge" class="db-pill" title="클릭하면 Supabase에서 새로고침"><span class="db-dot"></span><span id="dbBadgeText">연결 대기 중</span></span>
+        <span id="dbBadgeSub" class="db-sub">Supabase DB 연결 중…</span>
       </div>
     </header>
 
     <section class="summary-row" aria-label="현황 요약">
       <div class="stat-box">
-        <div class="stat-label">오늘 예약</div>
+        <div class="stat-label"><span class="stat-dot dot-indigo"></span>오늘 예약</div>
         <div class="stat-value" id="statToday">0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">확정 대기/진행</div>
+        <div class="stat-label"><span class="stat-dot dot-emerald"></span>확정 대기/진행</div>
         <div class="stat-value" id="statActive">0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">공지사항</div>
+        <div class="stat-label"><span class="stat-dot dot-amber"></span>공지사항</div>
         <div class="stat-value" id="statNotices">0</div>
       </div>
     </section>
@@ -712,102 +1007,31 @@
 
   <script>
     (function () {
-      const STATIC_KEY = "studioOrStaticData_v1";
-      const STATIC_AUTHOR = "숀파파";
-
-      // GitHub Pages 같은 정적 호스팅에서는 api/state가 없으므로,
-      // 이 초기 샘플 데이터로 시작해 브라우저 localStorage에 저장한다.
-      const DEFAULT_STATIC_DATA = {
-        studio: "스튜디오 오르",
-        reservations: [
-          { id: 1, shoot_date: "2026-12-16", shoot_time: "10:30", baby_name: "서준이 (예시)", parent_name: "김민지 님", phone: "", shoot_type: "백일", concept: "자연광 우드 + 흰 니트", status: "예약확정", author: "숀파파", updated_at: "2026-12-16 09:58" },
-          { id: 2, shoot_date: "2026-12-16", shoot_time: "14:00", baby_name: "하윤이 (예시)", parent_name: "이수현 님", phone: "", shoot_type: "돌", concept: "전통 한복 + 가족컷 포함", status: "예약확정", author: "숀파파", updated_at: "2026-12-16 09:58" },
-          { id: 3, shoot_date: "2026-12-18", shoot_time: "11:00", baby_name: "도윤이 (예시)", parent_name: "박지훈 님", phone: "", shoot_type: "백일", concept: "생화 테이블 컨셉", status: "일정조율", author: "숀파파", updated_at: "2026-12-16 09:58" },
-          { id: 4, shoot_date: "2026-12-19", shoot_time: "15:30", baby_name: "지우 (예시)", parent_name: "최유진 님", phone: "", shoot_type: "감성컨셉", concept: "베이지 톤 미니멀 + 자연광", status: "예약확정", author: "숀파파", updated_at: "2026-12-16 09:58" },
-        ],
-        notices: [
-          {
-            id: 1,
-            title: "스튜디오 오르 촬영 준비 안내",
-            category: "운영안내",
-            body: "• 예약 시간 10분 전 도착을 권장합니다.\n• 아기 낮잠·수유 시간을 맞춰 오시면 컨디션이 좋아요.\n• 의상/소품은 스튜디오 기본 구비 외 개인 소장품 지참 가능합니다.",
-            pinned: 1,
-            author: "숀파파",
-            created_at: "2026-12-16 09:58",
-            updated_at: "2026-12-16 09:58",
-          },
-          {
-            id: 2,
-            title: "공유 및 다른 피클(AI) 연결 안내",
-            category: "AI/스태프",
-            body: "상단 ⋯ 메뉴 → 공유에서 다른 피클이나 스태프를 초대하면, 모두 같은 예약일정과 공지사항 DB를 실시간으로 함께 보고 수정할 수 있어요.",
-            pinned: 0,
-            author: "숀파파",
-            created_at: "2026-12-16 09:58",
-            updated_at: "2026-12-16 09:58",
-          },
-        ],
-      };
+      // Supabase project (public anon/publishable key only — never put a secret key here)
+      const SUPABASE_URL = "https://wnpbjvkvwkjoxkptdwfh.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_i1-FALjyr_mJWRzNc7hh-Q_cb6q_eXx";
+      const REST_BASE = `${SUPABASE_URL}/rest/v1`;
+      const AUTHOR_NAME = "숀파파";
 
       const state = {
-        data: window.initialData || { studio: "스튜디오 오르", reservations: [], notices: [] },
+        data: { studio: "스튜디오 오르", reservations: [], notices: [] },
         tab: sessionStorage.getItem("studioOrTab") || "schedule",
         filter: sessionStorage.getItem("studioOrFilter") || "upcoming",
-        mode: "unknown", // "server" | "static" | "readonly"
-        readonly: false,
+        connected: false,
+        syncing: false,
         confirmDeleteResId: null,
         confirmDeleteNoticeId: null,
       };
 
       const el = (id) => document.getElementById(id);
 
-      function cloneData(obj) {
-        return JSON.parse(JSON.stringify(obj));
-      }
-
       function nowKstStr() {
         const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
         return kst.toISOString().slice(0, 16).replace("T", " ");
       }
 
-      function saveStaticData(data) {
-        try {
-          localStorage.setItem(STATIC_KEY, JSON.stringify(data));
-        } catch (e) { /* 저장소를 쓸 수 없으면 메모리 상태만 유지 */ }
-      }
-
-      function loadStaticData() {
-        try {
-          const raw = localStorage.getItem(STATIC_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.reservations) && Array.isArray(parsed.notices)) {
-              return parsed;
-            }
-          }
-        } catch (e) { /* 손상된 저장값은 초기 데이터로 대체 */ }
-        const seeded = cloneData(DEFAULT_STATIC_DATA);
-        saveStaticData(seeded);
-        return seeded;
-      }
-
-      function commitStaticData(data) {
-        data.reservations.sort((a, b) =>
-          String(a.shoot_date || "").localeCompare(String(b.shoot_date || "")) ||
-          String(a.shoot_time || "").localeCompare(String(b.shoot_time || "")) ||
-          (Number(a.id) || 0) - (Number(b.id) || 0)
-        );
-        data.notices.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (Number(b.id) || 0) - (Number(a.id) || 0));
-        saveStaticData(data);
-        return data;
-      }
-
       function todayStr() {
-        const d = new Date();
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
+        return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
       }
 
       function showToast(msg) {
@@ -821,62 +1045,74 @@
       function applyModeUI() {
         const badge = el("dbBadge");
         const badgeText = el("dbBadgeText");
-        if (state.mode === "readonly") {
-          state.readonly = true;
-          badge.classList.add("readonly");
-          badgeText.textContent = "보기 전용";
-          el("btnAdd").disabled = true;
-        } else if (state.mode === "static") {
-          state.readonly = false;
-          badge.classList.add("readonly");
-          badgeText.textContent = "로컬 저장 (DB 연동 전)";
+        const badgeSub = el("dbBadgeSub");
+        if (state.connected) {
+          badge.classList.remove("offline");
+          badgeText.textContent = "실시간 동기화";
+          badgeSub.textContent = "Supabase DB 연결됨";
           el("btnAdd").disabled = false;
         } else {
-          state.readonly = false;
-          badge.classList.remove("readonly");
-          badgeText.textContent = "공유 DB 연결됨";
-          el("btnAdd").disabled = false;
+          badge.classList.add("offline");
+          badgeText.textContent = "연결 대기 중";
+          badgeSub.textContent = "Supabase DB 연결 중…";
+          el("btnAdd").disabled = true;
         }
       }
 
-      async function api(path, options) {
-        const res = await fetch(path, {
-          headers: { "Content-Type": "application/json" },
+      async function sbFetch(path, options = {}) {
+        const res = await fetch(`${REST_BASE}/${path}`, {
           ...options,
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            "Content-Type": "application/json",
+            ...(options.headers || {}),
+          },
         });
-        const json = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(json.error || "요청을 처리하지 못했어요.");
+          let message = `Supabase 요청에 실패했어요 (${res.status})`;
+          try {
+            const body = await res.json();
+            if (body && (body.message || body.hint || body.error)) {
+              message = body.message || body.hint || body.error;
+            }
+          } catch (e) { /* 응답 본문이 비어 있으면 기본 메시지 사용 */ }
+          throw new Error(message);
         }
-        return json;
+        if (res.status === 204) return null;
+        const text = await res.text();
+        if (!text) return null;
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          return null;
+        }
       }
 
       async function syncFromServer(silent) {
-        if (state.mode === "static") {
-          state.data = loadStaticData();
-          applyModeUI();
-          render();
-          return;
-        }
+        if (state.syncing) return;
+        state.syncing = true;
+        const wasConnected = state.connected;
         try {
-          const fresh = await api("api/state", { method: "GET" });
-          state.data = fresh;
-          state.mode = "server";
+          const [reservations, notices] = await Promise.all([
+            sbFetch("reservations?select=*&order=shoot_date.asc,shoot_time.asc,id.asc"),
+            sbFetch("notices?select=*&order=pinned.desc,id.desc"),
+          ]);
+          state.data = {
+            studio: "스튜디오 오르",
+            reservations: Array.isArray(reservations) ? reservations : [],
+            notices: Array.isArray(notices) ? notices : [],
+          };
+          state.connected = true;
           applyModeUI();
           render();
+          if (!silent && !wasConnected) showToast("Supabase DB에 연결되었어요.");
         } catch (e) {
-          if (state.mode === "unknown") {
-            // 정적 호스팅: 백엔드 API가 없으면 localStorage 모드로 전환
-            state.mode = "static";
-            state.data = loadStaticData();
-            applyModeUI();
-            render();
-            return;
-          }
-          state.mode = "readonly";
+          state.connected = false;
           applyModeUI();
-          render();
-          if (!silent) showToast("보기 전용 화면에서는 수정할 수 없어요.");
+          if (!silent) showToast("Supabase 연결에 실패했어요 — " + e.message);
+        } finally {
+          state.syncing = false;
         }
       }
 
@@ -909,6 +1145,13 @@
         if (cls) node.className = cls;
         if (text !== undefined && text !== null) node.textContent = String(text);
         return node;
+      }
+
+      function makeStatusPill(status) {
+        const pill = makeEl("span", `pill status-${status}`);
+        pill.appendChild(makeEl("span", "status-dot"));
+        pill.appendChild(document.createTextNode(status));
+        return pill;
       }
 
       function renderSchedule() {
@@ -946,24 +1189,34 @@
 
           const grid = makeEl("div", "cards-grid");
           for (const item of items) {
-            const card = makeEl("article", "card" + (item.status === "촬영완료" || item.status === "취소" ? " is-done" : ""));
+            const isClosed = item.status === "촬영완료" || item.status === "취소";
+            const card = makeEl("article", "card" + (isClosed ? " is-done" : ""));
 
             const top = makeEl("div", "card-top");
             top.appendChild(makeEl("span", "time-badge", item.shoot_time));
             const badges = makeEl("div", "badges");
             badges.appendChild(makeEl("span", `pill type-${item.shoot_type}`, item.shoot_type));
-            badges.appendChild(makeEl("span", `pill status-${item.status}`, item.status));
+            badges.appendChild(makeStatusPill(item.status));
             top.appendChild(badges);
             card.appendChild(top);
 
-            const titleText = item.parent_name ? `${item.baby_name} · ${item.parent_name}` : item.baby_name;
-            card.appendChild(makeEl("h4", "card-title", titleText));
+            const title = makeEl("h4", "card-title", item.baby_name);
+            if (item.parent_name) {
+              title.appendChild(makeEl("span", "card-parent", ` · ${item.parent_name}`));
+            }
+            card.appendChild(title);
 
             if (item.concept) {
-              card.appendChild(makeEl("p", "card-sub", item.concept));
+              const concept = makeEl("div", "card-concept");
+              concept.appendChild(makeEl("span", "concept-label", "컨셉"));
+              concept.appendChild(makeEl("span", "concept-text", item.concept));
+              card.appendChild(concept);
             }
             if (item.phone) {
-              card.appendChild(makeEl("p", "card-sub", `연락처: ${item.phone}`));
+              const phone = makeEl("p", "card-sub");
+              phone.appendChild(makeEl("span", "meta-label", "연락처"));
+              phone.appendChild(document.createTextNode(item.phone));
+              card.appendChild(phone);
             }
 
             const meta = makeEl("div", "card-meta");
@@ -981,7 +1234,7 @@
                 actions.append(yesBtn, noBtn);
               } else {
                 const nextStatus = item.status === "촬영완료" ? "예약확정" : "촬영완료";
-                const doneBtn = makeEl("button", "btn-ghost", item.status === "촬영완료" ? "재확정" : "완료처리");
+                const doneBtn = makeEl("button", "btn-ghost solid", item.status === "촬영완료" ? "재확정" : "완료처리");
                 doneBtn.type = "button";
                 doneBtn.addEventListener("click", () => toggleReservationStatus(item.id, nextStatus));
 
@@ -1017,10 +1270,11 @@
         }
 
         for (const item of list) {
-          const card = makeEl("article", "card notice-card" + (item.pinned ? " pinned" : ""));
+          const isPinned = Boolean(item.pinned);
+          const card = makeEl("article", "card notice-card" + (isPinned ? " pinned" : ""));
           const top = makeEl("div", "card-top");
           const badges = makeEl("div", "badges");
-          if (item.pinned) badges.appendChild(makeEl("span", "pin-mark", "고정 공지"));
+          if (isPinned) badges.appendChild(makeEl("span", "pin-mark", "고정 공지"));
           badges.appendChild(makeEl("span", "pill", item.category || "운영안내"));
           top.appendChild(badges);
           card.appendChild(top);
@@ -1042,9 +1296,9 @@
               noBtn.addEventListener("click", () => { state.confirmDeleteNoticeId = null; renderNotices(); });
               actions.append(yesBtn, noBtn);
             } else {
-              const pinBtn = makeEl("button", "btn-ghost", item.pinned ? "고정 해제" : "상단 고정");
+              const pinBtn = makeEl("button", "btn-ghost solid", isPinned ? "고정 해제" : "상단 고정");
               pinBtn.type = "button";
-              pinBtn.addEventListener("click", () => toggleNoticePin(item.id, !item.pinned));
+              pinBtn.addEventListener("click", () => toggleNoticePin(item.id, !isPinned));
 
               const editBtn = makeEl("button", "btn-ghost", "수정");
               editBtn.type = "button";
@@ -1070,26 +1324,16 @@
         renderNotices();
       }
 
-      // API actions (정적 모드에서는 localStorage에 반영)
+      // Supabase actions
       async function toggleReservationStatus(id, status) {
         try {
-          if (state.mode === "static") {
-            const data = loadStaticData();
-            const item = data.reservations.find((r) => Number(r.id) === Number(id));
-            if (!item) throw new Error("해당 예약을 찾을 수 없습니다.");
-            item.status = status;
-            item.author = STATIC_AUTHOR;
-            item.updated_at = nowKstStr();
-            state.data = commitStaticData(data);
-            render();
-            showToast(`상태를 '${status}'(으)로 바꿨어요.`);
-            return;
-          }
-          state.data = await api(`api/reservations/${id}`, {
+          const rows = await sbFetch(`reservations?id=eq.${encodeURIComponent(id)}`, {
             method: "PATCH",
-            body: JSON.stringify({ status }),
+            headers: { Prefer: "return=representation" },
+            body: JSON.stringify({ status, author: AUTHOR_NAME, updated_at: nowKstStr() }),
           });
-          render();
+          if (!rows || rows.length === 0) throw new Error("해당 예약을 찾을 수 없습니다.");
+          await syncFromServer(true);
           showToast(`상태를 '${status}'(으)로 바꿨어요.`);
         } catch (e) {
           showToast(e.message);
@@ -1098,20 +1342,12 @@
 
       async function deleteReservation(id) {
         try {
-          if (state.mode === "static") {
-            const data = loadStaticData();
-            const idx = data.reservations.findIndex((r) => Number(r.id) === Number(id));
-            if (idx < 0) throw new Error("해당 예약을 찾을 수 없습니다.");
-            data.reservations.splice(idx, 1);
-            state.confirmDeleteResId = null;
-            state.data = commitStaticData(data);
-            render();
-            showToast("예약을 삭제했어요.");
-            return;
-          }
-          state.data = await api(`api/reservations/${id}`, { method: "DELETE" });
+          await sbFetch(`reservations?id=eq.${encodeURIComponent(id)}`, {
+            method: "DELETE",
+            headers: { Prefer: "return=representation" },
+          });
           state.confirmDeleteResId = null;
-          render();
+          await syncFromServer(true);
           showToast("예약을 삭제했어요.");
         } catch (e) {
           showToast(e.message);
@@ -1120,23 +1356,13 @@
 
       async function toggleNoticePin(id, pinned) {
         try {
-          if (state.mode === "static") {
-            const data = loadStaticData();
-            const item = data.notices.find((n) => Number(n.id) === Number(id));
-            if (!item) throw new Error("해당 공지를 찾을 수 없습니다.");
-            item.pinned = pinned ? 1 : 0;
-            item.author = STATIC_AUTHOR;
-            item.updated_at = nowKstStr();
-            state.data = commitStaticData(data);
-            render();
-            showToast(pinned ? "상단에 고정했어요." : "고정을 해제했어요.");
-            return;
-          }
-          state.data = await api(`api/notices/${id}`, {
+          const rows = await sbFetch(`notices?id=eq.${encodeURIComponent(id)}`, {
             method: "PATCH",
-            body: JSON.stringify({ pinned }),
+            headers: { Prefer: "return=representation" },
+            body: JSON.stringify({ pinned: Boolean(pinned), author: AUTHOR_NAME, updated_at: nowKstStr() }),
           });
-          render();
+          if (!rows || rows.length === 0) throw new Error("해당 공지를 찾을 수 없습니다.");
+          await syncFromServer(true);
           showToast(pinned ? "상단에 고정했어요." : "고정을 해제했어요.");
         } catch (e) {
           showToast(e.message);
@@ -1145,20 +1371,12 @@
 
       async function deleteNotice(id) {
         try {
-          if (state.mode === "static") {
-            const data = loadStaticData();
-            const idx = data.notices.findIndex((n) => Number(n.id) === Number(id));
-            if (idx < 0) throw new Error("해당 공지를 찾을 수 없습니다.");
-            data.notices.splice(idx, 1);
-            state.confirmDeleteNoticeId = null;
-            state.data = commitStaticData(data);
-            render();
-            showToast("공지를 삭제했어요.");
-            return;
-          }
-          state.data = await api(`api/notices/${id}`, { method: "DELETE" });
+          await sbFetch(`notices?id=eq.${encodeURIComponent(id)}`, {
+            method: "DELETE",
+            headers: { Prefer: "return=representation" },
+          });
           state.confirmDeleteNoticeId = null;
-          render();
+          await syncFromServer(true);
           showToast("공지를 삭제했어요.");
         } catch (e) {
           showToast(e.message);
@@ -1210,6 +1428,7 @@
         if (state.tab === "schedule") openResModal(null);
         else openNoticeModal(null);
       });
+      el("dbBadge").addEventListener("click", () => syncFromServer(false));
 
       el("scheduleFilters").addEventListener("click", (e) => {
         const btn = e.target.closest(".chip");
@@ -1247,33 +1466,31 @@
           phone: el("resPhone").value.trim(),
           concept: el("resConcept").value.trim(),
         };
+        const saveBtn = el("resSaveBtn");
+        saveBtn.disabled = true;
         try {
-          if (state.mode === "static") {
-            const data = loadStaticData();
-            const ts = nowKstStr();
-            if (id) {
-              const item = data.reservations.find((r) => Number(r.id) === Number(id));
-              if (!item) throw new Error("해당 예약을 찾을 수 없습니다.");
-              Object.assign(item, payload, { author: STATIC_AUTHOR, updated_at: ts });
-            } else {
-              const newId = data.reservations.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) + 1;
-              data.reservations.push(Object.assign({ id: newId }, payload, { author: STATIC_AUTHOR, updated_at: ts }));
-            }
-            state.data = commitStaticData(data);
-            closeResModal();
-            render();
-            showToast(id ? "예약을 수정했어요." : "새 예약을 등록했어요.");
-            return;
+          const ts = nowKstStr();
+          if (id) {
+            const rows = await sbFetch(`reservations?id=eq.${encodeURIComponent(id)}`, {
+              method: "PATCH",
+              headers: { Prefer: "return=representation" },
+              body: JSON.stringify({ ...payload, author: AUTHOR_NAME, updated_at: ts }),
+            });
+            if (!rows || rows.length === 0) throw new Error("해당 예약을 찾을 수 없습니다.");
+          } else {
+            await sbFetch("reservations", {
+              method: "POST",
+              headers: { Prefer: "return=representation" },
+              body: JSON.stringify({ ...payload, author: AUTHOR_NAME, updated_at: ts }),
+            });
           }
-          state.data = await api(id ? `api/reservations/${id}` : "api/reservations", {
-            method: id ? "PATCH" : "POST",
-            body: JSON.stringify(payload),
-          });
           closeResModal();
-          render();
+          await syncFromServer(true);
           showToast(id ? "예약을 수정했어요." : "새 예약을 등록했어요.");
         } catch (err) {
           showToast(err.message);
+        } finally {
+          saveBtn.disabled = false;
         }
       });
 
@@ -1286,47 +1503,31 @@
           body: el("noticeBodyInput").value.trim(),
           pinned: el("noticePinned").checked,
         };
+        const saveBtn = el("noticeSaveBtn");
+        saveBtn.disabled = true;
         try {
-          if (state.mode === "static") {
-            const data = loadStaticData();
-            const ts = nowKstStr();
-            if (id) {
-              const item = data.notices.find((n) => Number(n.id) === Number(id));
-              if (!item) throw new Error("해당 공지를 찾을 수 없습니다.");
-              item.category = payload.category;
-              item.title = payload.title;
-              item.body = payload.body;
-              item.pinned = payload.pinned ? 1 : 0;
-              item.author = STATIC_AUTHOR;
-              item.updated_at = ts;
-            } else {
-              const newId = data.notices.reduce((m, n) => Math.max(m, Number(n.id) || 0), 0) + 1;
-              data.notices.push({
-                id: newId,
-                title: payload.title,
-                category: payload.category,
-                body: payload.body,
-                pinned: payload.pinned ? 1 : 0,
-                author: STATIC_AUTHOR,
-                created_at: ts,
-                updated_at: ts,
-              });
-            }
-            state.data = commitStaticData(data);
-            closeNoticeModal();
-            render();
-            showToast(id ? "공지를 수정했어요." : "공지를 등록했어요.");
-            return;
+          const ts = nowKstStr();
+          if (id) {
+            const rows = await sbFetch(`notices?id=eq.${encodeURIComponent(id)}`, {
+              method: "PATCH",
+              headers: { Prefer: "return=representation" },
+              body: JSON.stringify({ ...payload, author: AUTHOR_NAME, updated_at: ts }),
+            });
+            if (!rows || rows.length === 0) throw new Error("해당 공지를 찾을 수 없습니다.");
+          } else {
+            await sbFetch("notices", {
+              method: "POST",
+              headers: { Prefer: "return=representation" },
+              body: JSON.stringify({ ...payload, author: AUTHOR_NAME, created_at: ts, updated_at: ts }),
+            });
           }
-          state.data = await api(id ? `api/notices/${id}` : "api/notices", {
-            method: id ? "PATCH" : "POST",
-            body: JSON.stringify(payload),
-          });
           closeNoticeModal();
-          render();
+          await syncFromServer(true);
           showToast(id ? "공지를 수정했어요." : "공지를 등록했어요.");
         } catch (err) {
           showToast(err.message);
+        } finally {
+          saveBtn.disabled = false;
         }
       });
 
@@ -1336,11 +1537,17 @@
         }
       });
 
+      // 15초마다 Supabase에서 최신 상태를 다시 불러온다 (다른 기기/AI 변경 반영)
+      setInterval(() => {
+        if (document.visibilityState === "visible") syncFromServer(true);
+      }, 15000);
+
       // Init
       for (const c of el("scheduleFilters").querySelectorAll(".chip")) {
         c.classList.toggle("active", c.dataset.filter === state.filter);
       }
       setTab(state.tab);
+      applyModeUI();
       render();
       syncFromServer(true);
     })();
