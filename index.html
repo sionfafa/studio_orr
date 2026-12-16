@@ -129,6 +129,45 @@
       color: var(--muted);
     }
 
+    /* Official channel links */
+    .channel-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, color 0.16s ease, transform 0.15s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .channel-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .channel-pill .arrow {
+      font-size: 10px;
+      color: var(--faint);
+      line-height: 1;
+    }
+
     .header-status {
       display: flex;
       flex-direction: column;
@@ -415,6 +454,22 @@
       letter-spacing: 0;
     }
 
+    .sunday-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.18);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .sunday-tag { border-color: rgba(248, 113, 113, 0.26); }
+    }
+
     /* Cards */
     .card {
       background: var(--surface);
@@ -484,6 +539,12 @@
       border-radius: 50%;
       background: currentColor;
       flex-shrink: 0;
+    }
+
+    .pill.session {
+      background: var(--surface-3);
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
     }
 
     .pill.type-백일 { background: #EEF2FF; color: #4F46E5; }
@@ -776,6 +837,58 @@
 
     .field textarea { resize: vertical; }
 
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    /* Quick option chips (세션 프리셋 · 컨셉 옵션) */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .option-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .option-chip:hover {
+      border-color: var(--line-strong);
+      color: var(--ink-2);
+    }
+
+    .option-chip:active { transform: scale(0.97); }
+
+    .option-chip.active {
+      border-color: var(--ink);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .option-chip.active::before {
+      content: "✓";
+      margin-right: 4px;
+      font-size: 10px;
+      opacity: 0.85;
+    }
+
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1045,7 +1158,12 @@
       <div>
         <div class="brand-eyebrow">Studio Orr · Baby 100 &amp; Dol Photography</div>
         <h1 class="brand-title">스튜디오 오르</h1>
-        <p class="brand-sub">백일 · 돌 촬영 예약 및 스튜디오 운영 공지 보드</p>
+        <p class="brand-sub">자연광 프라이빗 단독대관 · 동탄IT밸리II 1동 11층 1137호</p>
+        <nav class="channel-row" aria-label="스튜디오 오르 공식 채널">
+          <a class="channel-pill" href="http://pf.kakao.com/_xcxenxlX" target="_blank" rel="noopener noreferrer">카톡 채널<span class="arrow">↗</span></a>
+          <a class="channel-pill" href="https://m.blog.naver.com/studio_orr" target="_blank" rel="noopener noreferrer">네이버 블로그<span class="arrow">↗</span></a>
+          <a class="channel-pill" href="https://www.instagram.com/studio_orr_" target="_blank" rel="noopener noreferrer">인스타그램<span class="arrow">↗</span></a>
+        </nav>
       </div>
       <div class="header-status">
         <span id="dbBadge" class="db-pill" title="클릭하면 Supabase에서 새로고침"><span class="db-dot"></span><span id="dbBadgeText">연결 대기 중</span></span>
@@ -1104,6 +1222,13 @@
           <label for="resDate">촬영 날짜 *</label>
           <input type="date" id="resDate" required />
         </div>
+        <div class="field">
+          <span class="field-label">촬영 세션 (1부 · 2부)</span>
+          <div class="quick-chips" id="resSessionChips">
+            <button type="button" class="option-chip" data-start="10:00" data-end="12:00">1부 (10:00~12:00)</button>
+            <button type="button" class="option-chip" data-start="13:00" data-end="15:00">2부 (13:00~15:00)</button>
+          </div>
+        </div>
         <div class="field-row">
           <div class="field">
             <label for="resTime">촬영 시작 *</label>
@@ -1122,9 +1247,9 @@
           <div class="field">
             <label for="resType">촬영 구분</label>
             <select id="resType">
-              <option value="백일">백일</option>
-              <option value="돌">돌</option>
-              <option value="감성컨셉">감성컨셉</option>
+              <option value="백일">백일 (상차림+감성)</option>
+              <option value="돌">돌 (상차림+감성)</option>
+              <option value="감성컨셉">감성컨셉 2종</option>
               <option value="성장/가족">성장/가족</option>
               <option value="상담">상담</option>
             </select>
@@ -1151,7 +1276,15 @@
         </div>
         <div class="field">
           <label for="resConcept">컨셉 · 요청사항</label>
-          <textarea id="resConcept" rows="2" placeholder="예: 자연광 우드 + 전통 한복 1벌"></textarea>
+          <div class="quick-chips" id="resConceptChips">
+            <button type="button" class="option-chip" data-token="상차림 A(화이트)">상차림 A(화이트)</button>
+            <button type="button" class="option-chip" data-token="상차림 B(블랙)">상차림 B(블랙)</button>
+            <button type="button" class="option-chip" data-token="한복 1벌(무료)">한복 1벌(무료)</button>
+            <button type="button" class="option-chip" data-token="드레스&amp;셋업(+5만)">드레스&amp;셋업(+5만)</button>
+            <button type="button" class="option-chip" data-token="전문작가 촬영">전문작가 촬영</button>
+            <button type="button" class="option-chip" data-token="색감보정 20장(+3만)">색감보정 20장(+3만)</button>
+          </div>
+          <textarea id="resConcept" rows="2" placeholder="예: 상차림 A(화이트) · 한복 1벌(무료) · 가치잡이"></textarea>
         </div>
         <div class="modal-foot">
           <button type="button" class="btn-ghost" id="resCancelBtn">취소</button>
@@ -1212,6 +1345,27 @@
       const AUTH_KEY = "studioOrAuth_v1";
       const AUTHOR_NAME = "숀파파";
 
+      // 촬영 구분: DB 값은 그대로 두고 화면에는 실제 상품명을 붙여 보여준다
+      const TYPE_LABELS = {
+        "백일": "백일 · 상차림",
+        "돌": "돌 · 상차림",
+        "감성컨셉": "감성컨셉 2종",
+        "성장/가족": "성장/가족",
+        "상담": "상담",
+      };
+
+      // 하루 두 팀 단독대관: 1부 10:00~12:00 / 2부 13:00~15:00
+      const SESSIONS = [
+        { name: "1부", start: "10:00", end: "12:00" },
+        { name: "2부", start: "13:00", end: "15:00" },
+      ];
+      const CONCEPT_SEP = " · ";
+
+      function sessionName(start) {
+        const hit = SESSIONS.find((s) => s.start === start);
+        return hit ? hit.name : "";
+      }
+
       const state = {
         data: { studio: "스튜디오 오르", reservations: [], notices: [] },
         tab: sessionStorage.getItem("studioOrTab") || "schedule",
@@ -1232,6 +1386,13 @@
 
       function todayStr() {
         return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      }
+
+      // "YYYY-MM-DD"의 요일 (0=일요일) — 일요일 정기휴무 표시용
+      function weekdayOf(dateStr) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || "");
+        if (!m) return -1;
+        return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay();
       }
 
       function showToast(msg) {
@@ -1489,6 +1650,9 @@
           if (dateStr === today) {
             heading.appendChild(makeEl("span", "today-tag", "오늘"));
           }
+          if (weekdayOf(dateStr) === 0) {
+            heading.appendChild(makeEl("span", "sunday-tag", "일요일(정기휴무)"));
+          }
           groupDiv.appendChild(heading);
 
           const grid = makeEl("div", "cards-grid");
@@ -1501,7 +1665,10 @@
             const endsAt = item.shoot_end_time || "";
             top.appendChild(makeEl("span", "time-badge" + (endsAt ? " range" : ""), endsAt ? `${startsAt} ~ ${endsAt}` : startsAt));
             const badges = makeEl("div", "badges");
-            badges.appendChild(makeEl("span", `pill type-${item.shoot_type}`, item.shoot_type));
+            const typeValue = item.shoot_type || "상담";
+            const part = sessionName(startsAt);
+            if (part) badges.appendChild(makeEl("span", "pill session", part));
+            badges.appendChild(makeEl("span", `pill type-${typeValue}`, TYPE_LABELS[typeValue] || typeValue));
             badges.appendChild(makeStatusPill(item.status));
             top.appendChild(badges);
             card.appendChild(top);
@@ -1697,12 +1864,51 @@
         return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
       }
 
+      // ── 세션 프리셋 (1부 / 2부) ─────────────────────────────
+      function applySession(start, end) {
+        el("resTime").value = start;
+        el("resEndTime").value = end;
+        el("resTime").dataset.prevStart = start;
+        syncSessionChips();
+      }
+
+      function syncSessionChips() {
+        const start = el("resTime").value;
+        const end = el("resEndTime").value;
+        const chips = document.querySelectorAll("#resSessionChips .option-chip");
+        for (const chip of chips) {
+          chip.classList.toggle("active", chip.dataset.start === start && chip.dataset.end === end);
+        }
+      }
+
+      // ── 컨셉 옵션 칩 (상차림 · 의상 · 추가옵션) ─────────────────
+      function conceptTokens() {
+        return el("resConcept").value.split(CONCEPT_SEP).map((t) => t.trim()).filter(Boolean);
+      }
+
+      function toggleConceptToken(token) {
+        const tokens = conceptTokens();
+        const idx = tokens.indexOf(token);
+        if (idx >= 0) tokens.splice(idx, 1);
+        else tokens.push(token);
+        el("resConcept").value = tokens.join(CONCEPT_SEP);
+        syncConceptChips();
+      }
+
+      function syncConceptChips() {
+        const tokens = conceptTokens();
+        const chips = document.querySelectorAll("#resConceptChips .option-chip");
+        for (const chip of chips) {
+          chip.classList.toggle("active", tokens.includes(chip.dataset.token));
+        }
+      }
+
       function openResModal(item) {
         el("resId").value = item ? String(item.id) : "";
         el("resModalTitle").textContent = item ? "예약 수정" : "새 예약 등록";
         el("resDate").value = item ? item.shoot_date : todayStr();
-        el("resTime").value = item ? (item.shoot_time || "") : "11:00";
-        el("resEndTime").value = item ? (item.shoot_end_time || "") : addHour("11:00");
+        el("resTime").value = item ? (item.shoot_time || "") : SESSIONS[0].start;
+        el("resEndTime").value = item ? (item.shoot_end_time || "") : SESSIONS[0].end;
         el("resTime").dataset.prevStart = el("resTime").value;
         el("resBaby").value = item ? item.baby_name : "";
         el("resType").value = item ? item.shoot_type : "백일";
@@ -1710,6 +1916,8 @@
         el("resStatus").value = item ? item.status : "예약확정";
         el("resPhone").value = item ? item.phone : "";
         el("resConcept").value = item ? item.concept : "";
+        syncSessionChips();
+        syncConceptChips();
         el("resModalBackdrop").classList.add("open");
         el("resModalBackdrop").setAttribute("aria-hidden", "false");
       }
@@ -1794,11 +2002,27 @@
           endInput.value = addHour(nextStart);
         }
         el("resTime").dataset.prevStart = nextStart;
+        syncSessionChips();
       });
 
       el("resEndTime").addEventListener("change", () => {
         if (el("resEndTime").value) el("resTime").dataset.prevStart = el("resTime").value;
+        syncSessionChips();
       });
+
+      el("resSessionChips").addEventListener("click", (e) => {
+        const btn = e.target.closest(".option-chip");
+        if (!btn) return;
+        applySession(btn.dataset.start, btn.dataset.end);
+      });
+
+      el("resConceptChips").addEventListener("click", (e) => {
+        const btn = e.target.closest(".option-chip");
+        if (!btn) return;
+        toggleConceptToken(btn.dataset.token);
+      });
+
+      el("resConcept").addEventListener("input", syncConceptChips);
 
       el("scheduleFilters").addEventListener("click", (e) => {
         const btn = e.target.closest(".chip");
