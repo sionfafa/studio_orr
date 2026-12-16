@@ -27,19 +27,20 @@
       --danger-soft: #FEF2F2;
       --gold: #B45309;
       --gold-soft: #FFF4E5;
-      --glow-1: rgba(129, 140, 248, 0.22);
-      --glow-2: rgba(251, 146, 96, 0.18);
-      --glow-3: rgba(125, 211, 252, 0.18);
-      --glow-4: rgba(244, 114, 182, 0.12);
+      --glow-1: rgba(129, 140, 248, 0.34);
+      --glow-2: rgba(251, 146, 96, 0.34);
+      --glow-3: rgba(125, 211, 252, 0.30);
+      --glow-4: rgba(244, 114, 182, 0.22);
+      --glow-warm: rgba(255, 214, 170, 0.30);
       --surface-glass: rgba(255, 255, 255, 0.72);
-      --card-sheen: linear-gradient(158deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 46%, rgba(129, 140, 248, 0.07) 100%);
+      --card-sheen: linear-gradient(158deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.20) 46%, rgba(129, 140, 248, 0.11) 100%);
       --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --card-top-line: linear-gradient(90deg, transparent 0%, rgba(129, 140, 248, 0.45) 24%, rgba(251, 146, 96, 0.32) 56%, rgba(244, 114, 182, 0.22) 78%, transparent 100%);
-      --grad-primary: linear-gradient(135deg, #19191F 0%, #24233F 46%, #3B3796 100%);
+      --card-top-line: linear-gradient(90deg, transparent 0%, rgba(129, 140, 248, 0.70) 22%, rgba(251, 146, 96, 0.55) 54%, rgba(244, 114, 182, 0.38) 78%, transparent 100%);
+      --grad-primary: linear-gradient(120deg, #1A1A22 0%, #2A2956 40%, #4641B8 82%, #4C48CC 100%);
       --grad-primary-ink: #FFFFFF;
       --grad-primary-shadow: 0 10px 24px -10px rgba(49, 46, 129, 0.55), 0 2px 6px rgba(16, 24, 40, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       --grad-primary-shadow-hover: 0 16px 32px -12px rgba(49, 46, 129, 0.62), 0 3px 8px rgba(16, 24, 40, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --grad-lock-badge: linear-gradient(145deg, #FFF8EC 0%, #FFE9D9 46%, #FCE7F3 100%);
+      --grad-lock-badge: linear-gradient(145deg, #FFF3DF 0%, #FFDFC9 45%, #FBDCEB 100%);
       --tab-active-img: linear-gradient(160deg, #FFFFFF 0%, #EFF1FE 100%);
       --toast-img: linear-gradient(135deg, #1A1A20 0%, #262546 55%, #38358F 100%);
       --toast-ink: #FFFFFF;
@@ -74,15 +75,16 @@
         --danger-soft: rgba(239, 68, 68, 0.14);
         --gold: #FCD34D;
         --gold-soft: rgba(245, 158, 11, 0.15);
-        --glow-1: rgba(129, 140, 248, 0.22);
-        --glow-2: rgba(251, 146, 96, 0.15);
-        --glow-3: rgba(56, 189, 248, 0.14);
-        --glow-4: rgba(236, 72, 153, 0.12);
+        --glow-1: rgba(129, 140, 248, 0.30);
+        --glow-2: rgba(251, 146, 96, 0.22);
+        --glow-3: rgba(56, 189, 248, 0.20);
+        --glow-4: rgba(236, 72, 153, 0.18);
+        --glow-warm: rgba(251, 146, 96, 0.14);
         --surface-glass: rgba(22, 24, 29, 0.70);
-        --card-sheen: linear-gradient(158deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 46%, rgba(129, 140, 248, 0.06) 100%);
+        --card-sheen: linear-gradient(158deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(129, 140, 248, 0.09) 100%);
         --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-        --card-top-line: linear-gradient(90deg, transparent 0%, rgba(129, 140, 248, 0.55) 24%, rgba(251, 146, 96, 0.35) 56%, rgba(244, 114, 182, 0.25) 78%, transparent 100%);
-        --grad-primary: linear-gradient(135deg, #FFFFFF 0%, #EEEFFA 46%, #D9DBF4 100%);
+        --card-top-line: linear-gradient(90deg, transparent 0%, rgba(129, 140, 248, 0.75) 22%, rgba(251, 146, 96, 0.50) 54%, rgba(244, 114, 182, 0.35) 78%, transparent 100%);
+        --grad-primary: linear-gradient(120deg, #FFFFFF 0%, #E9EBF9 50%, #CFD3F0 100%);
         --grad-primary-ink: #14151B;
         --grad-primary-shadow: 0 12px 26px -12px rgba(129, 140, 248, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         --grad-primary-shadow-hover: 0 18px 34px -14px rgba(129, 140, 248, 0.65), inset 0 1px 0 #FFFFFF;
@@ -112,10 +114,11 @@
 
     body {
       background-image:
-        radial-gradient(1000px 520px at 4% -14%, var(--glow-1), transparent 62%),
-        radial-gradient(880px 460px at 100% -8%, var(--glow-2), transparent 60%),
-        radial-gradient(960px 520px at 92% 106%, var(--glow-3), transparent 64%),
-        radial-gradient(760px 440px at -8% 92%, var(--glow-4), transparent 62%);
+        radial-gradient(1150px 640px at 2% -14%, var(--glow-1), transparent 64%),
+        radial-gradient(1050px 580px at 102% -8%, var(--glow-2), transparent 62%),
+        radial-gradient(1100px 620px at 86% 110%, var(--glow-3), transparent 66%),
+        radial-gradient(920px 540px at -8% 90%, var(--glow-4), transparent 64%),
+        radial-gradient(1200px 460px at 50% -22%, var(--glow-warm), transparent 62%);
       background-repeat: no-repeat;
       background-attachment: fixed;
       min-height: 100vh;
@@ -298,18 +301,18 @@
     }
 
     .summary-row .stat-box:nth-child(1) {
-      --orb: rgba(99, 102, 241, 0.30);
-      background-image: linear-gradient(148deg, rgba(99, 102, 241, 0.14) 0%, rgba(167, 139, 250, 0.07) 42%, rgba(255, 255, 255, 0) 78%);
+      --orb: rgba(99, 102, 241, 0.42);
+      background-image: linear-gradient(148deg, rgba(99, 102, 241, 0.24) 0%, rgba(167, 139, 250, 0.12) 44%, rgba(255, 255, 255, 0) 80%);
     }
 
     .summary-row .stat-box:nth-child(2) {
-      --orb: rgba(16, 185, 129, 0.28);
-      background-image: linear-gradient(148deg, rgba(16, 185, 129, 0.13) 0%, rgba(45, 212, 191, 0.07) 42%, rgba(255, 255, 255, 0) 78%);
+      --orb: rgba(16, 185, 129, 0.40);
+      background-image: linear-gradient(148deg, rgba(16, 185, 129, 0.22) 0%, rgba(45, 212, 191, 0.12) 44%, rgba(255, 255, 255, 0) 80%);
     }
 
     .summary-row .stat-box:nth-child(3) {
-      --orb: rgba(245, 158, 11, 0.32);
-      background-image: linear-gradient(148deg, rgba(245, 158, 11, 0.16) 0%, rgba(251, 146, 96, 0.10) 44%, rgba(255, 255, 255, 0) 78%);
+      --orb: rgba(245, 158, 11, 0.44);
+      background-image: linear-gradient(148deg, rgba(245, 158, 11, 0.26) 0%, rgba(251, 146, 96, 0.16) 44%, rgba(255, 255, 255, 0) 80%);
     }
 
     .stat-box:hover {
@@ -1035,10 +1038,11 @@
       padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
       background-color: var(--bg);
       background-image:
-        radial-gradient(820px 460px at 14% -14%, var(--glow-2), transparent 62%),
-        radial-gradient(760px 420px at 96% -4%, var(--glow-1), transparent 60%),
-        radial-gradient(900px 520px at 52% 114%, var(--glow-3), transparent 66%),
-        radial-gradient(560px 340px at 88% 88%, var(--glow-4), transparent 64%);
+        radial-gradient(900px 520px at 10% -16%, var(--glow-2), transparent 62%),
+        radial-gradient(860px 480px at 98% -6%, var(--glow-1), transparent 60%),
+        radial-gradient(980px 560px at 52% 116%, var(--glow-3), transparent 66%),
+        radial-gradient(640px 400px at 90% 86%, var(--glow-4), transparent 64%),
+        radial-gradient(760px 360px at 50% -6%, var(--glow-warm), transparent 60%);
       background-repeat: no-repeat;
       overflow-y: auto;
     }
@@ -1070,7 +1074,7 @@
       height: 230px;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(ellipse at 50% 100%, rgba(251, 146, 96, 0.20) 0%, rgba(129, 140, 248, 0.12) 46%, transparent 72%);
+      background: radial-gradient(ellipse at 50% 100%, rgba(251, 146, 96, 0.30) 0%, rgba(129, 140, 248, 0.16) 46%, transparent 72%);
       pointer-events: none;
       z-index: -1;
     }
@@ -1091,7 +1095,7 @@
       line-height: 1;
       background-color: var(--surface-2);
       background-image: var(--grad-lock-badge);
-      border: 1px solid rgba(251, 146, 96, 0.30);
+      border: 1px solid rgba(251, 146, 96, 0.40);
       box-shadow: 0 10px 22px -14px rgba(244, 114, 182, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.80);
     }
 
@@ -1266,7 +1270,7 @@
       .summary-row .stat-box::before { opacity: 0.55; }
       .lock-card::before { opacity: 0.68; }
       .lock-badge { border-color: rgba(251, 191, 36, 0.26); }
-      .card::after { opacity: 0.55; }
+      .card::after { opacity: 0.70; }
       .stat-box:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 22px 42px -20px rgba(129, 140, 248, 0.30), var(--card-inset); }
       .card:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 46px -20px rgba(129, 140, 248, 0.28), var(--card-inset); }
       .summary-row .stat-box:nth-child(1):hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 22px 42px -20px rgba(99, 102, 241, 0.55), var(--card-inset); }
