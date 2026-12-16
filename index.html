@@ -815,6 +815,181 @@
       padding: 10px 18px;
     }
 
+    /* Lock screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(760px 380px at 18% -12%, var(--glow-1), transparent 62%),
+        radial-gradient(620px 320px at 94% 2%, var(--glow-2), transparent 58%);
+      background-repeat: no-repeat;
+      overflow-y: auto;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 32px 26px 24px;
+      box-shadow: 0 30px 80px -30px rgba(16, 24, 40, 0.38), var(--shadow-sm);
+      text-align: center;
+      animation: lockIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes lockIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .lock-badge {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      line-height: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .lock-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .lock-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+    }
+
+    .lock-sub {
+      margin: 8px 0 22px;
+      font-size: 13.5px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lock-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      letter-spacing: 0.3em;
+      text-align: center;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .lock-input::placeholder {
+      letter-spacing: 0.02em;
+      color: var(--faint);
+    }
+
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .lock-input:focus { box-shadow: 0 0 0 3px rgba(244, 245, 247, 0.12); }
+    }
+
+    .lock-submit {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--accent-ink);
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 12px 26px -14px rgba(16, 24, 40, 0.7);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .lock-submit:hover { transform: translateY(-1px); }
+    .lock-submit:active { transform: translateY(0); }
+
+    .lock-submit:disabled {
+      opacity: 0.5;
+      cursor: progress;
+      transform: none;
+    }
+
+    .lock-error {
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--danger);
+      letter-spacing: -0.01em;
+    }
+
+    .lock-foot {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: var(--faint);
+      line-height: 1.65;
+    }
+
+    /* Header lock button */
+    .lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .lock-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+    }
+
+    .time-badge.range { font-size: 19px; letter-spacing: -0.035em; }
+
     .hidden { display: none !important; }
 
     @media (max-width: 560px) {
@@ -849,7 +1024,23 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <!-- Lock screen: 노출 전 비밀번호 확인 -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-badge">🔒</div>
+      <div class="lock-eyebrow">Studio Orr</div>
+      <h1 class="lock-title">스튜디오 오르</h1>
+      <p class="lock-sub">관계자 전용 보드 · 비밀번호를 입력해 주세요</p>
+      <form class="lock-form" id="lockForm" autocomplete="on">
+        <input class="lock-input" id="lockPassword" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" />
+        <button class="lock-submit" id="lockSubmit" type="submit">잠금 해제</button>
+        <div class="lock-error" id="lockError" role="alert" aria-live="polite"></div>
+      </form>
+      <div class="lock-foot">스튜디오 오르 스태프 전용 페이지입니다.<br />예약·공지 데이터는 잠금 해제 후에만 표시됩니다.</div>
+    </div>
+  </div>
+
+  <div class="wrap hidden" id="appWrap">
     <header class="header">
       <div>
         <div class="brand-eyebrow">Studio Orr · Baby 100 &amp; Dol Photography</div>
@@ -859,6 +1050,7 @@
       <div class="header-status">
         <span id="dbBadge" class="db-pill" title="클릭하면 Supabase에서 새로고침"><span class="db-dot"></span><span id="dbBadgeText">연결 대기 중</span></span>
         <span id="dbBadgeSub" class="db-sub">Supabase DB 연결 중…</span>
+        <button type="button" class="lock-btn" id="lockBtn" title="잠그고 로그아웃">🔒 잠금</button>
       </div>
     </header>
 
@@ -908,14 +1100,18 @@
       </div>
       <form id="resForm">
         <input type="hidden" id="resId" />
+        <div class="field">
+          <label for="resDate">촬영 날짜 *</label>
+          <input type="date" id="resDate" required />
+        </div>
         <div class="field-row">
           <div class="field">
-            <label for="resDate">촬영 날짜 *</label>
-            <input type="date" id="resDate" required />
+            <label for="resTime">촬영 시작 *</label>
+            <input type="time" id="resTime" required />
           </div>
           <div class="field">
-            <label for="resTime">촬영 시간 *</label>
-            <input type="time" id="resTime" required />
+            <label for="resEndTime">촬영 종료</label>
+            <input type="time" id="resEndTime" />
           </div>
         </div>
         <div class="field-row">
@@ -1011,6 +1207,9 @@
       const SUPABASE_URL = "https://wnpbjvkvwkjoxkptdwfh.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_i1-FALjyr_mJWRzNc7hh-Q_cb6q_eXx";
       const REST_BASE = `${SUPABASE_URL}/rest/v1`;
+      const AUTH_BASE = `${SUPABASE_URL}/auth/v1`;
+      const STUDIO_EMAIL = "staff@studio-orr.com";
+      const AUTH_KEY = "studioOrAuth_v1";
       const AUTHOR_NAME = "숀파파";
 
       const state = {
@@ -1019,6 +1218,7 @@
         filter: sessionStorage.getItem("studioOrFilter") || "upcoming",
         connected: false,
         syncing: false,
+        session: null,
         confirmDeleteResId: null,
         confirmDeleteNoticeId: null,
       };
@@ -1059,16 +1259,119 @@
         }
       }
 
-      async function sbFetch(path, options = {}) {
-        const res = await fetch(`${REST_BASE}/${path}`, {
+      // ── 인증 세션 (Supabase Auth · 비밀번호 로그인) ───────────────
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(AUTH_KEY);
+          if (!raw) return null;
+          const s = JSON.parse(raw);
+          if (!s || !s.access_token || !s.refresh_token) return null;
+          return s;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveSession(payload) {
+        const session = {
+          access_token: payload.access_token,
+          refresh_token: payload.refresh_token,
+          expires_at: Date.now() + (Number(payload.expires_in) || 3600) * 1000,
+        };
+        state.session = session;
+        try { localStorage.setItem(AUTH_KEY, JSON.stringify(session)); } catch (e) { /* 저장 실패는 무시 */ }
+        return session;
+      }
+
+      function clearSession() {
+        state.session = null;
+        try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* 무시 */ }
+      }
+
+      async function authRequest(path, body) {
+        try {
+          const res = await fetch(`${AUTH_BASE}/${path}`, {
+            method: "POST",
+            headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          let data = null;
+          try { data = await res.json(); } catch (e) { data = null; }
+          return { ok: res.ok, status: res.status, data };
+        } catch (e) {
+          return { ok: false, status: 0, data: null, network: true };
+        }
+      }
+
+      async function refreshSession() {
+        if (!state.session || !state.session.refresh_token) return false;
+        const r = await authRequest("token?grant_type=refresh_token", { refresh_token: state.session.refresh_token });
+        if (!r.ok || !r.data || !r.data.access_token) return false;
+        saveSession(r.data);
+        return true;
+      }
+
+      function showLockScreen(message) {
+        state.data = { studio: "스튜디오 오르", reservations: [], notices: [] };
+        state.connected = false;
+        state.confirmDeleteResId = null;
+        state.confirmDeleteNoticeId = null;
+        render();
+        applyModeUI();
+        closeResModal();
+        closeNoticeModal();
+        el("appWrap").classList.add("hidden");
+        el("lockScreen").classList.remove("hidden");
+        el("lockError").textContent = message || "";
+        el("lockPassword").value = "";
+        setTimeout(() => { try { el("lockPassword").focus(); } catch (e) { /* 무시 */ } }, 80);
+      }
+
+      function showApp() {
+        el("lockScreen").classList.add("hidden");
+        el("appWrap").classList.remove("hidden");
+        el("lockError").textContent = "";
+        el("lockPassword").value = "";
+        applyModeUI();
+        syncFromServer(true);
+      }
+
+      function isUnlocked() {
+        return Boolean(state.session) && !el("appWrap").classList.contains("hidden");
+      }
+
+      async function rawFetch(path, options) {
+        return fetch(`${REST_BASE}/${path}`, {
           ...options,
           headers: {
             apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            Authorization: `Bearer ${state.session.access_token}`,
             "Content-Type": "application/json",
             ...(options.headers || {}),
           },
         });
+      }
+
+      async function sbFetch(path, options = {}) {
+        if (!state.session) throw new Error("잠금이 해제되지 않았습니다.");
+        if (state.session.expires_at - 60 * 1000 <= Date.now()) {
+          const refreshed = await refreshSession();
+          if (!refreshed) {
+            clearSession();
+            showLockScreen("세션이 만료되었습니다. 비밀번호를 다시 입력해 주세요.");
+            throw new Error("세션이 만료되었습니다. 다시 잠금을 해제해 주세요.");
+          }
+        }
+        let res = await rawFetch(path, options);
+        if (res.status === 401) {
+          const refreshed = await refreshSession();
+          if (!refreshed) {
+            clearSession();
+            showLockScreen("세션이 만료되었습니다. 비밀번호를 다시 입력해 주세요.");
+            throw new Error("세션이 만료되었습니다. 다시 잠금을 해제해 주세요.");
+          }
+          res = await rawFetch(path, options);
+        }
         if (!res.ok) {
           let message = `Supabase 요청에 실패했어요 (${res.status})`;
           try {
@@ -1090,6 +1393,7 @@
       }
 
       async function syncFromServer(silent) {
+        if (!state.session) return;
         if (state.syncing) return;
         state.syncing = true;
         const wasConnected = state.connected;
@@ -1193,7 +1497,9 @@
             const card = makeEl("article", "card" + (isClosed ? " is-done" : ""));
 
             const top = makeEl("div", "card-top");
-            top.appendChild(makeEl("span", "time-badge", item.shoot_time));
+            const startsAt = item.shoot_time || "";
+            const endsAt = item.shoot_end_time || "";
+            top.appendChild(makeEl("span", "time-badge" + (endsAt ? " range" : ""), endsAt ? `${startsAt} ~ ${endsAt}` : startsAt));
             const badges = makeEl("div", "badges");
             badges.appendChild(makeEl("span", `pill type-${item.shoot_type}`, item.shoot_type));
             badges.appendChild(makeStatusPill(item.status));
@@ -1384,11 +1690,20 @@
       }
 
       // Modals
+      function addHour(hhmm) {
+        if (!/^\d{2}:\d{2}$/.test(hhmm || "")) return "";
+        const parts = hhmm.split(":");
+        const total = (Number(parts[0]) * 60 + Number(parts[1]) + 60) % (24 * 60);
+        return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+      }
+
       function openResModal(item) {
         el("resId").value = item ? String(item.id) : "";
         el("resModalTitle").textContent = item ? "예약 수정" : "새 예약 등록";
         el("resDate").value = item ? item.shoot_date : todayStr();
-        el("resTime").value = item ? item.shoot_time : "11:00";
+        el("resTime").value = item ? (item.shoot_time || "") : "11:00";
+        el("resEndTime").value = item ? (item.shoot_end_time || "") : addHour("11:00");
+        el("resTime").dataset.prevStart = el("resTime").value;
         el("resBaby").value = item ? item.baby_name : "";
         el("resType").value = item ? item.shoot_type : "백일";
         el("resParent").value = item ? item.parent_name : "";
@@ -1430,6 +1745,61 @@
       });
       el("dbBadge").addEventListener("click", () => syncFromServer(false));
 
+      el("lockBtn").addEventListener("click", () => {
+        clearSession();
+        showLockScreen("");
+        showToast("잠갔습니다.");
+      });
+
+      el("lockForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const password = el("lockPassword").value;
+        if (!password) {
+          el("lockError").textContent = "비밀번호를 입력해 주세요.";
+          el("lockPassword").focus();
+          return;
+        }
+        const submitBtn = el("lockSubmit");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "확인 중…";
+        el("lockError").textContent = "";
+        try {
+          const r = await authRequest("token?grant_type=password", { email: STUDIO_EMAIL, password });
+          if (!r.ok || !r.data || !r.data.access_token) {
+            if (r.network) {
+              el("lockError").textContent = "네트워크 오류로 잠금을 해제하지 못했어요.";
+            } else if (r.status === 400 || r.status === 401 || r.status === 422) {
+              el("lockError").textContent = "비밀번호가 올바르지 않습니다.";
+            } else {
+              const detail = r.data && (r.data.error_description || r.data.msg || r.data.message);
+              el("lockError").textContent = `잠금 해제에 실패했어요${detail ? " — " + detail : ""}`;
+            }
+            el("lockPassword").select();
+            return;
+          }
+          saveSession(r.data);
+          showApp();
+          showToast("잠금이 해제되었어요.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "잠금 해제";
+        }
+      });
+
+      el("resTime").addEventListener("change", () => {
+        const prevStart = el("resTime").dataset.prevStart || "";
+        const nextStart = el("resTime").value;
+        const endInput = el("resEndTime");
+        if (nextStart && (!endInput.value || endInput.value === addHour(prevStart))) {
+          endInput.value = addHour(nextStart);
+        }
+        el("resTime").dataset.prevStart = nextStart;
+      });
+
+      el("resEndTime").addEventListener("change", () => {
+        if (el("resEndTime").value) el("resTime").dataset.prevStart = el("resTime").value;
+      });
+
       el("scheduleFilters").addEventListener("click", (e) => {
         const btn = e.target.closest(".chip");
         if (!btn) return;
@@ -1459,6 +1829,7 @@
         const payload = {
           shoot_date: el("resDate").value,
           shoot_time: el("resTime").value,
+          shoot_end_time: el("resEndTime").value,
           baby_name: el("resBaby").value.trim(),
           shoot_type: el("resType").value,
           parent_name: el("resParent").value.trim(),
@@ -1532,14 +1903,14 @@
       });
 
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
+        if (document.visibilityState === "visible" && isUnlocked()) {
           syncFromServer(true);
         }
       });
 
       // 15초마다 Supabase에서 최신 상태를 다시 불러온다 (다른 기기/AI 변경 반영)
       setInterval(() => {
-        if (document.visibilityState === "visible") syncFromServer(true);
+        if (document.visibilityState === "visible" && isUnlocked()) syncFromServer(true);
       }, 15000);
 
       // Init
@@ -1549,7 +1920,24 @@
       setTab(state.tab);
       applyModeUI();
       render();
-      syncFromServer(true);
+
+      (async function boot() {
+        const stored = loadSession();
+        state.session = stored;
+        if (!stored) {
+          showLockScreen("");
+          return;
+        }
+        if (stored.expires_at - 60 * 1000 <= Date.now()) {
+          const refreshed = await refreshSession();
+          if (!refreshed) {
+            clearSession();
+            showLockScreen("세션이 만료되었습니다. 비밀번호를 다시 입력해 주세요.");
+            return;
+          }
+        }
+        showApp();
+      })();
     })();
   </script>
 </body>
